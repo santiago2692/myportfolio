@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1 Hotels App, Reimagined · Santiago Pirez Velasco</title>
+<meta name="description" content="A concept for the 1 Hotels app by product designer Santiago Pirez Velasco, sketched after a stay at 1 Hotel Hanalei Bay.">
+<meta property="og:title" content="1 Hotels App, Reimagined">
+<meta property="og:description" content="A concept for the 1 Hotels app, sketched after a stay at 1 Hotel Hanalei Bay. By Santiago Pirez Velasco, product designer.">
+<meta property="og:image" content="https://santiagopirezvelasco.com/1hotel/og.jpg">
+<meta property="og:url" content="https://santiagopirezvelasco.com/1hotel/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, natural, hospitable; a field guide to one guest's journey.
+   IDEA: a screen suite like the FillUp review: today's frames beside proposed screens, grouped by guest state.
+   PICTURE: phones in the app's own stone, moss and blush, with the property's photography leading the stay.
+   COLOUR and TYPE: stone ground, moss action, blush surfaces; Jost for UI, tracked caps only for titles, Mission script from the app.
+   LAYOUT: header, key changes, sticky section nav, flows of phones with captions, reference panels at the end. */
+:root{color-scheme:light dark;
+  --canvas:light-dark(#EFECE8,#141713);--surface:light-dark(#FBFAF8,#1E221D);--line:light-dark(#1F211D1A,#E9E5E21F);--line2:light-dark(#1F211D33,#E9E5E233);
+  --ink:light-dark(#1F211D,#ECE9E4);--muted:light-dark(#615F58,#A9A69E);--acc:light-dark(#495E4D,#A7C1AA);--red:light-dark(#A3392C,#F09A8C);
+  --hi-bg:light-dark(#F6DFDA,#47221D);--hi-t:light-dark(#8E2A1F,#F7B0A4);--md-bg:light-dark(#F3E8D2,#3B3018);--md-t:light-dark(#76561A,#E9C987);
+  --lo-bg:light-dark(#E2E8E2,#24302A);--lo-t:light-dark(#3A5040,#B5CDB8);--ok-bg:light-dark(#DCEBDD,#1D3424);--ok-t:light-dark(#2D5A36,#9FD3AA);
+  --shadow:light-dark(#1F211D22,#00000080);--bezel:light-dark(#151613,#000);
+  --font:"Jost",-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif;
+  /* app tokens (proposed, sampled from build 2.41) */
+  --stone:#E6E2DE;--stone-d:#DCD8D7;--blush:#D7CECF;--moss:#495E4D;--moss-d:#2F3A2F;--forest:#30362C;--a-ink:#1F211D;--a-mut:#6B6962;--a-line:#D3CEC9;--card:#FBFAF8;--sun:#C9884A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--canvas);color:var(--ink)}
+html{scroll-padding-top:72px}
+body{font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;padding:0 18px 60px;overflow-x:clip}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:500}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.page{max-width:1320px;margin:0 auto}
+.pg-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:12px 0 10px;position:sticky;top:0;z-index:50;background:var(--canvas)}
+.pg-bar .lab{font-size:13px;color:var(--muted);font-weight:500}
+.seg{display:inline-flex;padding:3px;border-radius:99px;background:var(--surface);gap:2px;box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{min-height:36px;padding:0 14px;border-radius:99px;color:var(--muted);font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--canvas);color:var(--ink);box-shadow:0 1px 3px var(--shadow)}
+.kicker{display:flex;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}
+.kicker .logo1{width:42px;height:42px;border-radius:10px;background:var(--moss);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:300;line-height:1}
+.eyebrow{font-size:13px;font-weight:500;color:var(--acc)}
+.pg-top h1{font-weight:500;font-size:clamp(40px,6.4vw,78px);line-height:1;letter-spacing:-.02em;margin-top:18px}
+.pg-top h1 span{color:var(--acc)}
+.lede{margin-top:20px;font-size:18px;color:var(--muted);max-width:800px}
+.lede b{color:var(--ink);font-weight:500}
+.chg{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:10px;margin-top:30px}
+.chg a{display:block;padding:14px 16px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-size:14px;color:var(--muted);line-height:1.42}
+.chg a:hover{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.chg a b{display:block;color:var(--ink);font-size:16px;font-weight:500;margin-bottom:3px}
+.k{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;margin-bottom:8px}
+.k.hi{background:var(--hi-bg);color:var(--hi-t)}.k.md{background:var(--md-bg);color:var(--md-t)}.k.lo{background:var(--lo-bg);color:var(--lo-t)}
+.legend{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.lg{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--muted);line-height:1.35}
+.lg b{color:var(--ink);font-weight:500;display:block}
+.lg>span:first-child{flex:none}
+.jump{position:sticky;top:var(--pgh,60px);z-index:45;background:var(--canvas);margin-top:34px;padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:99px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line);background:var(--surface)}
+.jump a i{font-style:normal;opacity:.7;font-size:13px}
+.jump a:hover{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.flow{padding-top:60px;scroll-margin-top:calc(var(--pgh,60px) + 60px)}
+.flow-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:10px 40px;align-items:end;padding-bottom:18px;border-bottom:1px solid var(--line)}
+@media (max-width:860px){.flow-head{grid-template-columns:minmax(0,1fr)}}
+.flow-head h2{font-weight:500;font-size:clamp(30px,4.2vw,48px);line-height:1.04;margin-top:6px;letter-spacing:-.015em}
+.flow-head p{color:var(--muted);font-size:16px}
+.shots{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(306px,1fr));gap:46px 18px}
+.shot{display:flex;flex-direction:column;align-items:center;gap:18px;margin:0}
+.cap{width:100%;max-width:300px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;align-items:baseline}
+.cap .n{font-weight:500;font-size:22px;color:var(--acc);line-height:1;grid-row:span 3;font-variant-numeric:tabular-nums}
+.tag{justify-self:start;font-size:11px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.tag.built{background:var(--hi-bg);color:var(--hi-t)}.tag.new{background:var(--acc);color:var(--canvas)}.tag.keep{background:var(--ok-bg);color:var(--ok-t)}
+.cap b{font-size:16px;font-weight:500;line-height:1.3}
+.cap p{font-size:14px;color:var(--muted);line-height:1.45}
+.cap .fx{font-size:13px;font-weight:500;color:var(--muted);margin-top:4px;display:block}
+.panel{margin-top:30px}
+.part{margin-top:80px;padding:clamp(28px,4vw,48px);border-radius:24px;background:var(--acc);color:var(--canvas);scroll-margin-top:calc(var(--pgh,60px) + 60px)}
+.part span{font-size:14px;font-weight:500;opacity:.85}.part h2{font-size:clamp(34px,5vw,60px);line-height:1.02;margin-top:6px;font-weight:500}.part p{margin-top:10px;font-size:17px;max-width:720px;opacity:.9}
+#part-today{background:var(--hi-t)}
+.jump .jl{flex:none;align-self:center;font-size:12.5px;font-weight:600;color:var(--muted);padding:0 4px 0 10px}.jump .jl:first-child{padding-left:0}
+.note{margin-top:14px;padding:clamp(20px,3vw,32px);border-radius:22px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 32px;align-items:start}
+.note p{font-size:17px;color:var(--muted);max-width:760px}.note p+p{margin-top:10px}.note p b{color:var(--ink);font-weight:500}
+.note .hi{font-size:22px;color:var(--ink);margin-bottom:10px}
+.note .sig{margin-top:14px;font-size:15px;color:var(--ink)}.note .sig a{color:var(--acc)}
+.note img{width:170px;filter:var(--mfilter)}
+:root{--mfilter:none}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--mfilter:invert(1)}}:root[data-theme=dark]{--mfilter:invert(1)}
+@media(max-width:700px){.note{grid-template-columns:minmax(0,1fr)}.note img{width:130px}}
+.foot-note{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;max-width:800px}
+
+/* ---------- phone ---------- */
+.phone{position:relative;width:390px;height:844px;flex:none;border-radius:54px;background:var(--stone);overflow:hidden;zoom:.74;
+  box-shadow:0 0 0 10px var(--bezel),0 0 0 11px #3B3D36,0 40px 80px -30px #1F211D99;isolation:isolate;color:var(--a-ink);font-family:var(--font);font-size:15px;line-height:1.32;color-scheme:light}
+.phone.tall{height:1250px}
+.phone>img.cap-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ann{position:absolute;z-index:35;font-family:var(--font);font-size:13px;font-weight:600;padding:5px 11px 5px 5px;border-radius:99px;box-shadow:0 4px 14px #0004;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;line-height:1.2}
+.ann::before{content:attr(data-n);display:inline-grid;place-items:center;min-width:24px;height:20px;padding:0 5px;border-radius:99px;font-size:11px;font-weight:700}
+.ann.err{background:#B3261E;color:#fff}.ann.err::before{background:#fff;color:#B3261E}
+.ann.fix{background:#2F6B3E;color:#fff}.ann.fix::before{background:#fff;color:#2F6B3E}
+.ann.ok{background:#2F6B3E;color:#fff}
+[data-ann="err"] .ann.fix,[data-ann="err"] .ann.ok{display:none}[data-ann="off"] .ann{display:none}
+.st{position:absolute;top:0;left:0;right:0;height:50px;display:flex;align-items:center;justify-content:space-between;padding:6px 30px 0 44px;font-weight:600;font-size:16px;z-index:30;pointer-events:none;font-family:-apple-system,system-ui,sans-serif}
+.st.lt{color:#fff}
+.isl{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000}
+.st .sig{display:flex;gap:6px;align-items:center}
+.hb{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#111;z-index:40}
+.scr{position:absolute;inset:0;overflow:hidden}
+.ph{background-size:cover;background-position:center;position:relative}
+.shade::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0006 0%,#0000 30%,#0000 50%,#000a 100%)}
+.cap1{text-transform:uppercase;letter-spacing:.2em;font-weight:500}
+.t11{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.mut{color:var(--a-mut)}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1}
+.hdr{position:absolute;left:0;right:0;top:0;padding:56px 18px 12px;display:flex;align-items:center;z-index:6;background:var(--stone)}
+.hdr .ttl{position:absolute;left:60px;right:60px;text-align:center;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:4px;background:var(--moss);color:#fff;font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase}
+.btn.sm{height:38px;font-size:12px;padding:0 14px}
+.btn.out{background:transparent;color:var(--moss);box-shadow:inset 0 0 0 1px var(--moss)}
+.btn.wh{background:#fff;color:var(--a-ink)}
+.btn.owh{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #ffffffcc}
+.btn.blk{background:#000;color:#fff;letter-spacing:.02em;text-transform:none;font-size:16px}
+.card{background:var(--card);border-radius:6px;box-shadow:0 1px 0 #0000000a}
+.blushbox{background:var(--blush);border-radius:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;font-size:13px;border:1px solid var(--a-line);background:var(--card);white-space:nowrap;color:#3A3B36}
+.chip.on{background:var(--moss);border-color:var(--moss);color:#fff}
+.sec{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin:22px 0 10px}
+.li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #E2DDD8}
+.li:last-child{border-bottom:0}
+.circ{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;background:#F3F0EC;border-top:1px solid #DAD5D0;display:flex;z-index:20}
+.tabbar>span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#55564F;position:relative}
+.tabbar>span.on{background:var(--moss);color:#fff}
+.tabbar>span .dot{position:absolute;top:8px;right:22px;width:8px;height:8px;border-radius:50%;background:#7FD18F;box-shadow:0 0 0 2px #F3F0EC}
+.tabbar>span.on .dot{box-shadow:0 0 0 2px var(--moss)}
+.tgl{width:51px;height:31px;border-radius:99px;background:var(--moss);position:relative;flex:none}
+.tgl::after{content:"";position:absolute;right:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003}
+.tgl.off{background:#CFCAC4}.tgl.off::after{right:auto;left:2px}
+.bub{max-width:78%;padding:10px 13px;border-radius:16px;font-size:15px;line-height:1.36}
+.bub.me{align-self:flex-end;background:var(--moss);color:#fff;border-bottom-right-radius:4px}
+.bub.them{align-self:flex-start;background:var(--card);border-bottom-left-radius:4px}
+.tr{font-size:11.5px;margin-top:5px;display:flex;gap:5px;align-items:center;opacity:.75}
+.dim{position:absolute;inset:0;background:#1F211D66;z-index:15}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--stone);border-radius:22px 22px 0 0;z-index:16;padding:10px 20px 40px;box-shadow:0 -8px 30px #0003}
+.grab{width:38px;height:5px;border-radius:3px;background:#C4BEB8;margin:0 auto 14px}
+.leaf{color:#C4BEB8}.leaf.on{color:var(--moss)}
+.price{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fold{position:absolute;left:0;right:0;top:844px;border-top:2px dashed #B3261E88;z-index:34}
+
+/* ---------- reference panels ---------- */
+.tbl-wrap{overflow-x:auto}
+table.rv{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface);border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);min-width:760px}
+table.rv th{text-align:left;font-size:12.5px;font-weight:500;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line)}
+table.rv td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+table.rv td b{color:var(--ink);display:block;margin-bottom:2px;font-weight:500}
+table.rv tr:last-child td{border-bottom:0}
+table.rv td a{color:var(--acc);font-weight:500;text-decoration:none;white-space:nowrap}
+table.rv .fid{font-weight:500;color:var(--ink)}
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.rcard{background:var(--surface);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);padding:18px}
+.rcard h3{font-size:18px;font-weight:500;margin-bottom:6px}
+.rcard p,.rcard li{font-size:14.5px;color:var(--muted)}
+.rcard ul{margin:8px 0 0;padding-left:18px}.rcard li+li{margin-top:4px}
+.rcard b{color:var(--ink);font-weight:500}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sw span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted);width:80px;text-align:center;line-height:1.25}
+.sw i{width:48px;height:48px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2)}
+@media(max-width:600px){.pg-bar{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="pg-bar"><span class="lab">Callouts</span><div class="seg" role="group" aria-label="Callouts" id="annSeg"><button type="button" data-a="all" aria-pressed="true">All</button><button type="button" data-a="err" aria-pressed="false">Problems</button><button type="button" data-a="off" aria-pressed="false">Off</button></div></div>
+  <section class="note" aria-label="A note from Santiago"><div>
+    <div class="hi">Aloha, 1 Hotels team</div>
+    <p>I'm Santiago, a product designer. We just spent three nights at <b>1 Hotel Hanalei Bay</b> and loved every part of it: the calm, the views, and a team that made us feel at home.</p>
+    <p>After the stay I kept thinking about the app, so I played with some ideas for how it could feel as thoughtful as the place itself. This page is that exploration: the app as it is today, then a concept for every moment of a guest's journey. It's shared as friendly feedback, with a lot of admiration for what you've built.</p>
+    <p class="sig">Mahalo, Santiago Pirez Velasco · <a href="https://santiagopirezvelasco.com">santiagopirezvelasco.com</a></p></div>
+    <img src="img/mission_d.png" alt="1 Hotels Mission Membership"></section>
+  <header class="pg-top">
+    <div class="kicker"><span class="logo1" aria-hidden="true">1</span><span class="eyebrow">1 Hotels for iPhone, version 2.41 · a concept by Santiago Pirez Velasco · December 2026</span></div>
+    <h1>An app as calm as the stay.<br><span>From first look to last night.</span></h1>
+    <p class="lede">A UX proposal for the 1 Hotels app, built from a screen recording made right after a stay at 1 Hotel Hanalei Bay. <b>Part 1</b> walks through the app as it is today and ranks its main issues. <b>Part 2</b> shows the proposed app in its own stone, moss and blush, with the Mission script and the brand's photography, across every state a guest goes through. The big ideas: <b>during a stay, Home turns into the stay itself</b>, with the room key, the day's plan and the team one tap away; <b>dining, cabanas, spa and experiences can be booked in a few taps</b>; guests who aren't signed in get something worth sharing; every stay ends with a rating, a recap and a way back; and the whole app works in the guest's language. Mockups are shown in English.</p>
+  </header>
+  <div class="chg" id="chg"></div>
+  <div class="legend" id="legend"></div>
+  <nav class="jump" id="jump" aria-label="Sections"></nav>
+  <main id="flows"></main>
+  <p class="foot-note">An independent concept by <a href="https://santiagopirezvelasco.com" style="color:inherit">Santiago Pirez Velasco</a>, made after a stay at 1 Hotel Hanalei Bay. It is not an official 1 Hotels product or a statement of its plans, and 1 Hotels and Mission are trademarks of their owners. "Today" screens are frames from a screen recording of version 2.41, with email, phone, member number and confirmation number blurred. "Proposed" screens are mockups, not code. Photography is cropped from the current app and stands in for each property's own images. Room names, prices, menu items, team names and recap figures are illustrative samples. Dining, cabana and experience availability is illustrative. Check-in, room key, chat, in-room dining and TV control are listed on the App Store but were not in the recording; those flows are designed from the listing and should be checked against a real build.</p>
+</div>
+<script>
+{
+"use strict";
+/* ---------- icons (thin, like the app's line art) ---------- */
+const IC={
+home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',
+compass:'<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+bed:'<path d="M3 18v-8M3 14h18v4M21 18v-5a3 3 0 0 0-3-3h-7v4M6.5 12.2a1.6 1.6 0 1 0 0-.1"/>',
+chat:'<path d="M5 18.5V6.5A2 2 0 0 1 7 4.5h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>',
+user:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M15.5 12v2"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+cal:'<rect x="4" y="5.5" width="16" height="14" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+people:'<circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M15.5 6.5a3 3 0 0 1 0 5.6M17 14.5a5.5 5.5 0 0 1 3.5 4.5"/>',
+chevR:'<path d="M9 5l7 7-7 7"/>',chevL:'<path d="M15 5l-7 7 7 7"/>',chevD:'<path d="M6 9l6 6 6-6"/>',
+x:'<path d="M6 6l12 12M18 6L6 18"/>',
+share:'<path d="M12 3.5v11M8 7.5l4-4 4 4M5.5 11v8.5h13V11"/>',
+heart:'<path d="M12 19.5s-7.5-4.6-7.5-10a4.2 4.2 0 0 1 7.5-2.6 4.2 4.2 0 0 1 7.5 2.6c0 5.4-7.5 10-7.5 10z"/>',
+leaf:'<path d="M5 19c0-8.5 5.5-13.5 14-14 0 9-5.5 14-13.5 14zM5 19l7.5-7.5"/>',
+globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/>',
+trans:'<path d="M4 6h9M8.5 4v2M6 6c.8 3 2.8 5.3 5.5 6.5M11 6c-.8 3.4-3 6-6.5 7.5M13 20l4-9 4 9M14.3 17.2h5.4"/>',
+mic:'<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/>',
+sun:'<circle cx="12" cy="12" r="3.8"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+temp:'<path d="M10 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z"/><path d="M12 10v6"/>',
+tv:'<rect x="3.5" y="5.5" width="17" height="11" rx="1.5"/><path d="M9 20h6"/>',
+bulb:'<path d="M9 17h6M10 20h4M12 3.5a5.5 5.5 0 0 0-3.2 10c.7.6 1.2 1.4 1.2 2.3V17h4v-1.2c0-.9.5-1.7 1.2-2.3A5.5 5.5 0 0 0 12 3.5z"/>',
+moon:'<path d="M19.5 14.5A7.8 7.8 0 0 1 9.5 4.5a7.8 7.8 0 1 0 10 10z"/>',
+bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
+pin:'<path d="M12 20.5s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11z"/><circle cx="12" cy="9.5" r="2.3"/>',
+dine:'<path d="M7 3.5v17M4.5 3.5v5a2.5 2.5 0 0 0 5 0v-5M16.5 20.5v-17c-2 1-3 3.5-3 7h3"/>',
+spa:'<path d="M12 20c-4.5 0-8-2.5-8-6 2.5 0 5.5 1 8 4 2.5-3 5.5-4 8-4 0 3.5-3.5 6-8 6zM12 18c-2-2.5-2.5-6 0-10.5 2.5 4.5 2 8 0 10.5z"/>',
+wave:'<path d="M3 9c2 0 2-1.5 4.5-1.5S9.5 9 12 9s2-1.5 4.5-1.5S18.5 9 21 9M3 14c2 0 2-1.5 4.5-1.5S9.5 14 12 14s2-1.5 4.5-1.5S18.5 14 21 14M3 19c2 0 2-1.5 4.5-1.5S9.5 19 12 19s2-1.5 4.5-1.5S18.5 19 21 19"/>',
+car:'<path d="M5 17h14v-4l-2-5H7l-2 5zM5 17v2M19 17v2M7.5 13.5h.01M16.5 13.5h.01"/>',
+bag:'<rect x="4" y="8" width="16" height="12" rx="1.5"/><path d="M9 8V5.5h6V8"/>',
+doc:'<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 16h5"/>',
+clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.8v.2"/>',
+qr:'<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>',
+wallet:'<rect x="3.5" y="6" width="17" height="13" rx="2"/><path d="M3.5 10h17M15 14.5h2"/>',
+swap:'<path d="M7 7h12l-3-3M17 17H5l3 3"/>',
+cam:'<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/>',
+yoga:'<circle cx="12" cy="5.5" r="2"/><path d="M12 8v6M6 10.5l6 2 6-2M8 20l4-6 4 6"/>',
+pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',
+lock:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+star:'<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z"/>',
+power:'<path d="M12 3.5v8M7 6.5a7 7 0 1 0 10 0"/>',
+gift:'<rect x="4" y="10" width="16" height="10" rx="1"/><path d="M3.5 7h17v3h-17zM12 7v13M12 7c-1.5-3.5-5.5-3-4.5 0M12 7c1.5-3.5 5.5-3 4.5 0"/>',
+broom:'<path d="M14 4l-4 8M6 13h8l2 7H4z"/>',
+send:'<path d="M4 12l16-8-6 16-2.5-6.5z"/>'
+};
+const ic=(n,s=22,w=1.6)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none">${IC[n]}</svg>`;
+
+/* ---------- phone chrome ---------- */
+const ST=(lt,t="10:53")=>`<div class="st${lt?" lt":""}"><span>${t}</span><span class="isl"></span><span class="sig"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/></svg></span></div>`;
+const ann=(cls,n,txt,pos)=>`<span class="ann ${cls}" data-n="${n}" style="${pos}">${txt}</span>`;
+const E=(n,t,p)=>ann("err",n,t,p), G=(n,t,p)=>ann("fix",n,t,p);
+const today=(img,anns="")=>()=>`<div class="phone"><img class="cap-img" src="img/${img}.jpg" alt="">${anns}</div>`;
+const tabbar=(cur,stay)=>`<div class="tabbar">${[[stay?"key":"home",stay?"Stay":"Home","home"],["compass","Explore","explore"],["bed","Trips","trips"],["chat","Chat","chat"],["user","Me","me"]].map(([i,l,k])=>`<span class="${k===cur?"on":""}">${ic(i,24,1.4)}${l}${stay&&k==="home"?'<i class="dot"></i>':""}</span>`).join("")}</div>`;
+function phone(body,o={}){return `<div class="phone${o.cls?" "+o.cls:""}"${o.bg?` style="background:${o.bg}"`:""}>${ST(o.lt,o.t)}<div class="scr">${body}</div>${o.tab?tabbar(o.tab,o.stay):""}${o.cls==="phone tall"||o.cls==="tall"?'<div class="fold"></div>':""}${o.after||""}${o.tab?"":`<div class="hb"${o.lt?' style="background:#fff"':""}></div>`}</div>`}
+const ph=(img,css="")=>`background-image:url(img/${img}.jpg);${css}`;
+const logo1=(c="#fff",s=1)=>`<span style="display:inline-flex;flex-direction:column;align-items:center;color:${c};line-height:1"><span style="font-size:${34*s}px;font-weight:300;font-family:Georgia,'Times New Roman',serif">1</span><span style="font-size:${7*s}px;letter-spacing:.3em;margin-top:1px">HOTELS</span></span>`;
+const mission=(dark,h=52)=>`<img src="img/mission_${dark?"d":"w"}.png" alt="1 Hotels Mission Membership" style="height:${h}px;display:block">`;
+const hdr=(t,o={})=>`<div class="hdr"${o.bg?` style="background:${o.bg}"`:""}>${o.back?ic("chevL",24,1.5):""}<span class="ttl">${t}</span><span class="sp"></span>${o.right||""}</div>`;
+const circBtn=(i,bg="#ffffffd9",c="#1F211D")=>`<span class="circ" style="background:${bg};color:${c};width:38px;height:38px;backdrop-filter:blur(8px)">${ic(i,19,1.7)}</span>`;
+const leaves=(n,s=26)=>`<span class="row" style="gap:6px">${[1,2,3,4,5].map(k=>`<span class="leaf${k<=n?" on":""}">${ic("leaf",s,1.6)}</span>`).join("")}</span>`;
+const quick=(items,dark)=>`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${items.map(([i,l])=>`<div class="card" style="padding:14px 6px 12px;text-align:center"><span style="color:var(--moss)">${ic(i,26,1.4)}</span><div style="font-size:12.5px;margin-top:6px">${l}</div></div>`).join("")}</div>`;
+
+/* ======================= FLOW 1 · FIRST LOOK (LOGGED OUT) ======================= */
+const g_lang=()=>phone(`<div class="ph" style="position:absolute;inset:0;${ph("jungle")}"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,#0005,#0000 30%,#000c 75%)"></div>
+ <div style="position:absolute;left:0;right:0;top:64px;display:flex;justify-content:center">${logo1("#fff")}</div>
+ <div style="position:absolute;left:26px;right:26px;bottom:44px;color:#fff">
+  <div class="cap1" style="font-size:30px;line-height:1.15;letter-spacing:.16em">Welcome</div>
+  <div style="font-size:16.5px;opacity:.9;margin-top:10px">Nature-led sanctuaries in 12 cities. Browse, book and stay, all in one app.</div>
+  <div class="row" style="margin-top:16px"><span class="chip" style="background:#ffffff26;border-color:#ffffff55;color:#fff">${ic("globe",16,1.6)}English${ic("chevD",14,1.8)}</span><span style="font-size:13px;opacity:.75">Change language anytime</span></div>
+  <span class="btn wh" style="margin-top:26px">Explore hotels</span>
+  <span class="btn owh" style="margin-top:10px">Sign in</span>
+  <div style="text-align:center;margin-top:16px;font-size:14px">New here? <u>Join Mission, it's free</u></div></div>`,
+ {lt:1,after:G("F1","Language from your phone, change anytime","left:30px;top:400px")+G("F5","Browse before signing in","left:120px;top:440px")});
+
+const sanct=(img,name,city,pos="center")=>`<div style="flex:none;width:200px"><div class="ph" style="height:150px;border-radius:4px;${ph(img,`background-position:${pos}`)}"><span style="position:absolute;right:10px;top:10px">${circBtn("heart","#ffffffcc")}</span></div><div class="t11" style="margin-top:10px;font-size:12px">${name}</div><div class="mut" style="font-size:13.5px">${city}</div></div>`;
+const g_home=()=>phone(`<div style="position:absolute;inset:0;overflow:hidden">
+ <div class="ph shade" style="height:430px;${ph("moss","background-position:center 30%")}"></div>
+ <div style="position:absolute;left:18px;right:18px;top:56px;display:flex;align-items:center;color:#fff;z-index:2">${logo1("#fff",.8)}<span class="sp"></span><span class="chip" style="background:#ffffff26;border-color:#ffffff55;color:#fff;padding:6px 10px">${ic("globe",15)}EN</span></div>
+ <div style="position:absolute;left:20px;right:20px;top:270px;color:#fff;z-index:2"><div class="cap1" style="font-size:24px;letter-spacing:.14em;line-height:1.15">Nature is<br>everything</div><div style="font-size:14px;margin-top:6px;opacity:.9">Our story ›</div></div>
+ <div style="position:absolute;left:14px;right:14px;top:400px;z-index:3" class="card"><div class="row" style="padding:14px 16px;border-bottom:1px solid #E6E1DC">${ic("search",20,1.6)}<span style="font-size:16px">Where to?</span></div><div class="row" style="padding:12px 16px;font-size:14px;gap:0"><span class="row" style="gap:8px;flex:1">${ic("cal",18,1.5)}Any dates</span><span style="width:1px;height:20px;background:#E6E1DC;margin:0 14px"></span><span class="row" style="gap:8px;flex:1">${ic("people",18,1.5)}2 guests</span></div></div>
+ <div style="position:absolute;left:18px;right:0;top:526px"><div class="row" style="padding-right:18px"><span class="sec" style="margin:0">Sanctuaries</span><span class="sp"></span><span class="mut" style="font-size:13.5px">All 12 ›</span></div>
+ <div class="row" style="gap:12px;margin-top:12px;overflow:hidden">${sanct("woman","Hanalei Bay","Kauaʻi, Hawaiʻi","center 20%")}${sanct("hand","Central Park","New York")}</div></div></div>`,
+ {lt:1,tab:"home",after:G("F5","Search first, like any booking app","left:30px;top:486px")+G("F3","Native story, no web view","left:150px;top:330px")});
+
+const g_hotel=()=>phone(`<div class="ph" style="height:400px;${ph("woman","background-position:center 15%")}"></div>
+ <div style="position:absolute;left:16px;right:16px;top:56px" class="row">${circBtn("chevL")}<span class="sp"></span>${circBtn("share")}${circBtn("heart")}</div>
+ <div style="position:absolute;left:0;right:0;top:380px;bottom:0;background:var(--stone);border-radius:18px 18px 0 0;padding:22px 20px">
+  <div class="cap1" style="font-size:20px;letter-spacing:.16em;line-height:1.2">1 Hotel Hanalei Bay</div>
+  <div class="mut row" style="gap:6px;margin-top:6px;font-size:14px">${ic("pin",16,1.6)}Princeville, Kauaʻi, Hawaiʻi</div>
+  <div class="row" style="gap:6px;margin-top:14px;overflow:hidden"><span class="chip on">Overview</span><span class="chip">Rooms</span><span class="chip">Dine</span><span class="chip">Wellness</span></div>
+  <p style="margin-top:14px;font-size:15px;color:#3A3B36">A sanctuary on Kauaʻi's north shore, between the mountains and Hanalei Bay. Rooms open to the view, the menus follow the island's farms.</p>
+  <div class="blushbox row" style="margin-top:14px;padding:12px 14px;gap:12px"><span style="color:var(--moss)">${ic("cal",24,1.5)}</span><span style="font-size:13.5px">Book a table, a pool cabana or an experience in the app, before you arrive or during your stay.</span></div></div>
+ <div style="position:absolute;left:0;right:0;bottom:0;background:#F3F0EC;border-top:1px solid #DAD5D0;padding:12px 18px 34px" class="row"><div style="flex:1"><div class="mut" style="font-size:12px">Member rate from</div><div style="font-size:19px;font-weight:500" class="price">$— / night</div></div><span class="btn" style="flex:1.3;height:46px;font-size:13px">Check dates</span></div>`,
+ {lt:1,after:G("F5","Share any hotel","left:200px;top:104px")+G("NEW","Bookable extras up front","left:60px;top:706px")});
+
+const g_share=()=>phone(`<div class="ph" style="height:400px;${ph("woman","background-position:center 15%")}"></div><div class="dim"></div>
+ <div class="sheet" style="background:#F2F1F6;padding:10px 16px 40px;font-family:-apple-system,system-ui,sans-serif">
+  <div class="row" style="background:#fff;border-radius:12px;padding:10px;gap:12px"><div class="ph" style="width:54px;height:54px;border-radius:8px;${ph("woman","background-position:center 15%")}"></div><div style="flex:1"><b style="font-size:15px">1 Hotel Hanalei Bay</b><div style="font-size:13px;color:#777">Nature is everything · 1hotels.com</div></div>${ic("x",18,2)}</div>
+  <div class="row" style="gap:16px;margin-top:18px;overflow:hidden">${[["A","#9DB49F","Ana"],["M","#C9A98F","Mamá"],["J","#9FA9C9","Juan"],["L","#C9B98F","Lucía"],["D","#B79FC9","Diego"]].map(([a,c,n])=>`<span style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px"><span style="width:58px;height:58px;border-radius:50%;background:${c};color:#fff;display:grid;place-items:center;font-size:22px">${a}</span>${n}</span>`).join("")}</div>
+  <div style="height:1px;background:#DDD;margin:16px 0"></div>
+  <div style="background:#fff;border-radius:12px">${[["Plan a trip together","people"],["Copy link","doc"],["Add to Favorites","heart"]].map(([t,i])=>`<div class="row" style="padding:13px 14px;border-bottom:1px solid #EEE;font-size:16px"><span style="flex:1">${t}</span>${ic(i,20,1.6)}</div>`).join("")}</div>
+  <div style="margin-top:14px;background:#fff;border-radius:12px;padding:12px 14px;font-size:13px;color:#666">The link opens the hotel in the app, or a matching page on the web for friends without it, </div></div>`,
+ {lt:1,after:G("F5","Rich preview, opens in the app","left:110px;top:360px")+G("NEW","Invite who's coming","left:150px;top:610px")});
+
+const g_join=()=>phone(`<div style="position:absolute;left:0;right:0;top:0;height:300px;background:var(--blush);display:grid;place-items:center;padding-top:40px">${mission(1,92)}</div>
+ <div style="position:absolute;left:22px;right:22px;top:320px">
+  <div class="cap1" style="font-size:20px;letter-spacing:.16em">Join Mission, free</div>
+  <div class="mut" style="font-size:15px;margin-top:6px">Everything below works the moment you sign up.</div>
+  <div style="margin-top:14px">${[["leaf","Member rates when you book in the app"],["bed","Check in from your phone, skip the desk"],["key","Your room key on your iPhone"],["chat","Message the team before and during your stay"]].map(([i,t])=>`<div class="li"><span style="color:var(--moss)">${ic(i,22,1.5)}</span><span style="font-size:15px">${t}</span></div>`).join("")}</div>
+  <span class="btn blk" style="margin-top:20px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8C7 7.3 5.5 8.2 4.7 9.700c-1.700 2.900-.4 7.200 1.200 9.600.8 1.100 1.700 2.400 2.900 2.300 1.200 0 1.600-.7 3-.7s1.800.7 3 .7c1.300 0 2.100-1.100 2.900-2.300.9-1.300 1.300-2.600 1.300-2.700 0 0-2.600-1-2.600-4zM14.200 5.500c.6-.8 1.100-1.800 1-2.900-.9 0-2.100.6-2.700 1.400-.6.700-1.100 1.800-1 2.800 1 .1 2.100-.5 2.700-1.300z"/></svg>Continue with Apple</span>
+  <span class="btn out" style="margin-top:10px">Continue with email</span></div>`,
+ {after:G("F5","Benefits are real app features","left:150px;top:270px")+G("NEW","One tap sign-up","left:170px;top:604px")});
+
+/* ======================= FLOW 2 · SIGNED IN, NOTHING BOOKED ======================= */
+const memberCard=(small)=>`<div style="background:var(--moss);color:#fff;border-radius:8px;padding:${small?"14px 16px":"18px"};position:relative;overflow:hidden"><div class="row" style="align-items:flex-start">${mission(0,small?40:50)}<span class="sp"></span><span style="background:#ffffff1f;border-radius:6px;padding:7px;display:grid">${ic("qr",22,1.5)}</span></div><div class="row" style="margin-top:${small?10:18}px;font-size:13px"><span>Santiago</span><span class="sp"></span><span style="opacity:.8">1 stay · 3 nights</span></div></div>`;
+const m_home=()=>phone(`${hdr("",{right:ic("bell",22,1.5)})}<div style="position:absolute;left:16px;right:16px;top:100px">
+ <div style="font-size:26px;font-weight:400;line-height:1.15">Good evening, Santiago</div>
+ <div style="margin-top:14px">${memberCard(1)}</div>
+ <div class="card" style="margin-top:12px"><div class="row" style="padding:14px 16px;border-bottom:1px solid #E6E1DC">${ic("search",20,1.6)}<span style="font-size:16px">Where to next?</span></div><div class="row" style="padding:12px 16px;font-size:14px;gap:0"><span class="row" style="gap:8px;flex:1">${ic("cal",18,1.5)}Any dates</span><span style="width:1px;height:20px;background:#E6E1DC;margin:0 14px"></span><span class="row" style="gap:8px;flex:1">${ic("people",18,1.5)}2 guests</span></div></div>
+ <div class="sec">Back to Hanalei Bay?</div>
+ <div class="card row" style="padding:0;overflow:hidden;gap:0"><div class="ph" style="width:120px;height:110px;${ph("mountain")}"></div><div style="padding:12px 14px;flex:1"><div style="font-size:15px;font-weight:500">Your last stay, at your member rate</div><div class="mut" style="font-size:13px;margin-top:2px">Same room type, your preferences saved</div><div style="color:var(--moss);font-size:13px;margin-top:8px;letter-spacing:.12em;text-transform:uppercase;font-weight:500">See dates ›</div></div></div>
+ <div class="sec">Winter escapes</div>
+ <div class="row" style="gap:10px"><div class="ph" style="flex:1;height:120px;border-radius:4px;${ph("jungle")}"></div><div class="ph" style="flex:1;height:120px;border-radius:4px;${ph("hand")}"></div></div></div>`,
+ {tab:"home",after:G("F4","Booking starts on Home","left:150px;top:300px")+G("F6","Past stay becomes a reason to return","left:60px;top:400px")+G("F10","Greeting set once, no reflow","left:120px;top:62px")});
+
+const calDay=(d,s)=>`<span style="height:40px;display:grid;place-items:center;font-size:14.5px;${s==="e"?"background:var(--moss);color:#fff;border-radius:50%":s==="m"?"background:#C9D2C8":""}">${d||""}</span>`;
+const m_book=()=>phone(`${hdr("Book",{right:ic("x",22,1.5)})}<div style="position:absolute;left:16px;right:16px;top:104px">
+ <div class="card row" style="padding:14px 16px">${ic("pin",20,1.5)}<div style="flex:1"><div class="mut" style="font-size:12px">Where</div><div style="font-size:16px">1 Hotel Brooklyn Bridge</div></div>${ic("chevD",18,1.6)}</div>
+ <div class="card" style="margin-top:10px;padding:14px 12px"><div class="row" style="padding:0 4px"><span style="font-size:15px;font-weight:500">January 2027</span><span class="sp"></span>${ic("chevL",18,1.5)}${ic("chevR",18,1.5)}</div>
+ <div style="display:grid;grid-template-columns:repeat(7,1fr);margin-top:8px;font-size:12px;text-align:center" class="mut">${"SMTWTFS".split("").map(d=>`<span>${d}</span>`).join("")}</div>
+ <div style="display:grid;grid-template-columns:repeat(7,1fr);margin-top:4px">${[..."     ".split(""),1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28].map(d=>calDay(d===" "?"":d,d===15||d===18?"e":(d>15&&d<18)?"m":"")).join("")}</div></div>
+ <div class="card row" style="margin-top:10px;padding:12px 16px">${ic("people",20,1.5)}<span style="flex:1;font-size:15px">Guests</span><span class="circ" style="width:32px;height:32px;box-shadow:inset 0 0 0 1px var(--a-line)">${ic("minus",16)}</span><span style="width:26px;text-align:center;font-size:17px">2</span><span class="circ" style="width:32px;height:32px;box-shadow:inset 0 0 0 1px var(--a-line)">${ic("plus",16)}</span></div>
+ <span class="btn" style="margin-top:16px">See rooms · 3 nights</span></div>`,
+ {after:G("F4","Place, dates and guests on one screen","left:40px;top:150px")+G("F8","Opens instantly, no grey box","left:110px;top:720px")});
+
+const room=(img,name,det,mem,std,pos="center")=>`<div class="card" style="overflow:hidden;margin-bottom:12px"><div class="ph" style="height:150px;${ph(img,`background-position:${pos}`)}"></div><div style="padding:12px 14px"><div style="font-size:16px;font-weight:500">${name}</div><div class="mut" style="font-size:13px">${det}</div>
+ <div class="row" style="margin-top:10px"><div style="flex:1"><div class="row" style="gap:6px"><span style="font-size:19px;font-weight:500" class="price">${mem}</span><span style="font-size:11px;background:#DCE6DC;color:#2F4A35;border-radius:4px;padding:2px 6px">MEMBER</span></div><div class="mut price" style="font-size:12.5px;text-decoration:line-through">${std}</div></div><span class="btn sm">Select</span></div></div></div>`;
+const m_rooms=()=>phone(`${hdr("Choose a room",{back:1})}<div style="position:absolute;left:16px;right:16px;top:100px">
+ <div class="row" style="font-size:13.5px"><span class="mut">Brooklyn Bridge · Jan 15–18 · 2 guests</span><span class="sp"></span><span class="chip" style="padding:5px 10px">USD${ic("chevD",13,1.8)}</span></div>
+ <div style="margin-top:12px">${room("moss","King Room, Park View","1 king bed · 32 m² · reclaimed wood, living wall","$489","$539")}${room("hand","Bridge View Suite","1 king bed · separate living room","$829","$899")}</div></div>`,
+ {after:G("NEW","Member rate first","left:150px;top:350px")+G("F1","Prices in your currency","left:170px;top:62px")});
+
+const m_confirm=()=>phone(`<div class="ph" style="height:360px;${ph("moss","background-position:center 40%")}"></div><div style="position:absolute;inset:0 0 auto;height:360px;background:linear-gradient(#0000 40%,#000a)"></div>
+ <div style="position:absolute;left:22px;right:22px;top:250px;color:#fff"><span class="circ" style="background:#fff;color:var(--moss);width:44px;height:44px">${ic("check",24,2)}</span><div class="cap1" style="font-size:20px;letter-spacing:.14em;margin-top:12px">You're going to Brooklyn Bridge</div></div>
+ <div style="position:absolute;left:18px;right:18px;top:384px">
+ <div class="card" style="padding:4px 16px">${[["Dates","Fri Jan 15 – Mon Jan 18"],["Room","King Room, Park View"],["Confirmation","Saved in Trips"]].map(([k,v])=>`<div class="li" style="font-size:15px"><span class="mut" style="flex:1">${k}</span><span>${v}</span></div>`).join("")}</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><span class="btn out sm" style="height:46px">${ic("cal",17,1.6)}Calendar</span><span class="btn out sm" style="height:46px">${ic("share",17,1.6)}Share trip</span></div>
+ <div class="blushbox" style="padding:14px;margin-top:12px;font-size:14px"><b style="font-weight:500">What happens next</b><div class="mut" style="margin-top:4px">Home turns into your trip. Check in from 7 days out, and your key arrives on the day.</div></div>
+ <span class="btn" style="margin-top:14px">Done</span></div>`,
+ {lt:1,after:G("F2","Says what happens next","left:150px;top:350px")});
+
+const m_trips=()=>phone(`${hdr("Trips")}<div style="position:absolute;left:16px;right:16px;top:104px">
+ <div class="sec" style="margin-top:4px">Upcoming</div>
+ <div class="card" style="padding:22px 18px;text-align:center"><span style="color:var(--moss)">${ic("leaf",40,1.2)}</span><div style="font-size:18px;margin-top:8px">No trips planned yet</div><div class="mut" style="font-size:14px;margin-top:4px">Your next sanctuary is a few taps away.</div><span class="btn" style="margin-top:14px">Book a stay</span></div>
+ <div class="blushbox" style="padding:14px 16px;margin-top:12px"><div style="font-size:15px;font-weight:500">Booked by phone or another site?</div><div class="mut" style="font-size:13.5px;margin-top:2px">Add it with the confirmation number.</div><div class="row" style="margin-top:10px"><div style="flex:1;background:#fff;border-radius:4px;padding:11px 12px;font-size:15px;color:#9A968F">Confirmation number</div><span class="btn sm" style="height:42px">Add</span></div></div>
+ <div class="sec">Past</div>
+ <div class="card row" style="padding:0;overflow:hidden;gap:0"><div class="ph" style="width:96px;height:92px;${ph("mountain")}"></div><div style="padding:10px 14px;flex:1"><div class="t11" style="font-size:12px">Hanalei Bay</div><div class="mut" style="font-size:13px">Nov 28 – Dec 1, 2026</div><span class="row" style="gap:6px;margin-top:8px;color:var(--moss);font-size:13px">${ic("leaf",15,1.7)}Rate your stay</span></div><span style="padding-right:12px" class="mut">${ic("chevR",18,1.5)}</span></div></div>`,
+ {tab:"trips",after:G("F2","No 'CLICK HERE' boxes","left:150px;top:388px")+G("F6","Past stays ask for feedback","left:160px;top:640px")});
+
+const m_me=()=>phone(`${hdr("Me",{right:ic("pen",20,1.5)})}<div style="position:absolute;left:16px;right:16px;top:100px">
+ ${memberCard(0)}
+ <div class="row mut" style="font-size:13px;gap:6px;margin-top:8px;justify-content:center">${ic("qr",15,1.6)}Show this at the desk or the spa</div>
+ <div class="card" style="padding:0 16px;margin-top:14px">${[["globe","Language & currency","English · USD"],["leaf","Stay preferences","Quiet room, extra pillows"],["gift","Offers",""],["heart","Stay for a Cause",""],["bell","Notifications",""],["info","Help & contact",""]].map(([i,t,s])=>`<div class="li"><span style="color:var(--moss)">${ic(i,22,1.5)}</span><span style="flex:1;font-size:15.5px">${t}</span><span class="mut" style="font-size:13px">${s}</span><span class="mut">${ic("chevR",16,1.5)}</span></div>`).join("")}</div>
+ <div style="text-align:center;margin-top:16px;color:var(--moss);font-size:13px;letter-spacing:.14em;text-transform:uppercase">Sign out</div></div>`,
+ {tab:"me",after:G("F7","Profile and More become one tab","left:130px;top:96px")+G("F1","Language in plain sight","left:150px;top:350px")});
+
+/* ======================= FLOW 3 · UPCOMING STAY ======================= */
+const step=(t,s,state)=>`<div class="li"><span class="circ" style="width:26px;height:26px;${state==="done"?"background:var(--moss);color:#fff":"box-shadow:inset 0 0 0 1.5px #B9B3AC"}">${state==="done"?ic("check",14,2.4):""}</span><div style="flex:1"><div style="font-size:15px;${state==="done"?"color:#8A867F;text-decoration:line-through":""}">${t}</div>${s?`<div class="mut" style="font-size:12.5px">${s}</div>`:""}</div>${state==="next"?`<span class="btn sm" style="height:34px">Start</span>`:state==="done"?"":`<span class="mut">${ic("chevR",16,1.5)}</span>`}</div>`;
+const u_home=()=>phone(`<div class="ph" style="height:380px;${ph("woman","background-position:center 15%")}"></div><div style="position:absolute;inset:0 0 auto;height:380px;background:linear-gradient(#0004,#0000 40%,#000b)"></div>
+ <div style="position:absolute;left:20px;right:20px;top:58px;color:#fff" class="row">${logo1("#fff",.75)}<span class="sp"></span><span class="chip" style="background:#ffffff26;border-color:#ffffff55;color:#fff">${ic("sun",16)}27° in Hanalei</span></div>
+ <div style="position:absolute;left:20px;right:20px;top:266px;color:#fff"><div style="font-size:14px;opacity:.85">Nov 28 – Dec 1 · 3 nights</div><div class="cap1" style="font-size:24px;letter-spacing:.14em;line-height:1.15;margin-top:4px">Hanalei Bay<br>in 3 days</div></div>
+ <div style="position:absolute;left:16px;right:16px;top:396px">
+ <div class="card" style="padding:6px 16px 2px"><div class="row" style="padding-top:8px"><span class="sec" style="margin:0">Before you arrive</span><span class="sp"></span><span class="mut" style="font-size:13px">1 of 4</span></div>
+ ${step("Verify your ID","Done once, saved for next time","done")}${step("Check in online","Skip the desk, go straight to your room","next")}${step("Arrival time","Helps the team have your room ready")}${step("Preferences","Pillows, diet, celebrations")}</div>
+ <div class="row" style="gap:8px;margin-top:10px"><span class="btn out sm" style="flex:1;height:44px">${ic("chat",17,1.6)}Message the team</span><span class="btn out sm" style="flex:1;height:44px">${ic("car",17,1.6)}Airport ride</span></div></div>`,
+ {lt:1,tab:"home",after:G("F2","Check-in is the first thing you see","left:110px;top:540px")});
+
+const u_checkin=()=>phone(`${hdr("Check in",{back:1,right:'<span class="mut" style="font-size:13px">2 of 3</span>'})}<div style="position:absolute;left:18px;right:18px;top:104px">
+ <div style="height:4px;background:#D3CEC9;border-radius:2px"><i style="display:block;width:66%;height:100%;background:var(--moss);border-radius:2px"></i></div>
+ <div style="font-size:24px;margin-top:20px;line-height:1.2">When will you arrive?</div><div class="mut" style="font-size:14.5px;margin-top:4px">Rooms are ready from 4 pm. Earlier is on request.</div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px">${["Before noon","12–2 pm","2–4 pm","4–6 pm","6–9 pm","Later"].map((t,i)=>`<span class="chip${i===3?" on":""}" style="justify-content:center;padding:11px 6px;border-radius:4px">${t}</span>`).join("")}</div>
+ <div class="sec">Your room</div>
+ <div style="display:flex;flex-wrap:wrap;gap:8px">${[["High floor",1],["Quiet",1],["Extra pillows",0],["Feather-free",0],["Crib",0]].map(([t,o])=>`<span class="chip${o?" on":""}">${o?ic("check",14,2):""}${t}</span>`).join("")}</div>
+ <div class="sec">Celebrating anything?</div>
+ <div class="card" style="padding:12px 14px;font-size:15px;color:#9A968F">Anniversary, birthday…</div>
+ <div class="row mut" style="gap:8px;font-size:13px;margin-top:20px">${ic("lock",16,1.6)}Payment for incidentals: Apple Pay, next step</div>
+ <span class="btn" style="margin-top:14px">Continue</span></div>`,
+ {after:G("F2","Three short steps, saved as you go","left:80px;top:96px")+G("NEW","Preferences reach the team","left:130px;top:430px")});
+
+const lockBg=(img)=>`<div class="ph" style="position:absolute;inset:0;${ph(img)};filter:brightness(.7)"></div><div style="position:absolute;left:0;right:0;top:86px;text-align:center;color:#fff;font-family:-apple-system,system-ui,sans-serif"><div style="font-size:18px;font-weight:600;opacity:.9">Saturday, November 28</div><div style="font-size:88px;font-weight:600;line-height:1;letter-spacing:-.02em">2:41</div></div>`;
+const notif=(t,b,w="now")=>`<div style="background:#ffffffd9;border-radius:20px;padding:12px 14px;display:flex;gap:10px;backdrop-filter:blur(12px);font-family:-apple-system,system-ui,sans-serif"><span style="width:36px;height:36px;border-radius:9px;background:var(--moss);color:#fff;display:grid;place-items:center;flex:none;font-family:Georgia,serif;font-size:20px">1</span><div style="flex:1"><div class="row" style="font-size:12px"><b>1 Hotels</b><span class="sp"></span><span class="mut">${w}</span></div><div style="font-size:14px;font-weight:600">${t}</div><div style="font-size:13px;color:#444">${b}</div></div></div>`;
+const u_ready=()=>phone(`${lockBg("jungle")}<div style="position:absolute;left:12px;right:12px;top:330px;display:grid;gap:8px">${notif("Your room is ready · 214","Your key is in Apple Wallet. Head straight up, no need to stop at the desk.")}${notif("Aloha, Santiago","Keala from the front desk sent you a message. Tap to reply.","2m ago")}</div>`,
+ {lt:1,t:"",after:G("F2","Room ready, key delivered","left:100px;top:290px")+G("NEW","The team says hello","left:120px;top:540px")});
+
+/* ======================= FLOW 4 · DURING THE STAY ======================= */
+const todayRow=(t,n,s,cta)=>`<div class="li"><span class="price" style="width:56px;font-size:15px;font-weight:500">${t}</span><div style="flex:1"><div style="font-size:15px">${n}</div><div class="mut" style="font-size:12.5px">${s}</div></div>${cta?`<span class="btn out sm" style="height:32px;font-size:11px">${cta}</span>`:""}</div>`;
+const s_home=()=>phone(`<div class="ph" style="height:400px;${ph("woman","background-position:center 15%")}"></div><div style="position:absolute;inset:0 0 auto;height:400px;background:linear-gradient(#0005,#0000 40%,#000a)"></div>
+ <div style="position:absolute;left:20px;right:20px;top:58px;color:#fff" class="row">${logo1("#fff",.75)}<span class="sp"></span><span class="chip" style="background:#ffffff26;border-color:#ffffff55;color:#fff">${ic("sun",16)}26° · sunny</span></div>
+ <div style="position:absolute;left:20px;right:20px;top:230px;color:#fff"><div style="font-size:14px;opacity:.9">Day 2 of 3 · Room 214</div><div style="font-size:30px;line-height:1.1;margin-top:4px">Good morning, Santiago</div></div>
+ <div style="position:absolute;left:16px;right:16px;top:330px">
+  <div class="row" style="background:var(--moss);color:#fff;border-radius:8px;padding:16px;gap:14px;box-shadow:0 12px 30px #0003"><span class="circ" style="background:#ffffff22;width:52px;height:52px">${ic("key",28,1.5)}</span><div style="flex:1"><div class="t11" style="font-size:11px;opacity:.8">Room key</div><div style="font-size:18px">Room 214</div><div style="font-size:12.5px;opacity:.8">Hold near the lock, or tap</div></div><span class="btn wh sm" style="height:40px">Open</span></div>
+  <div style="margin-top:12px">${quick([["chat","Chat"],["dine","Dine in"],["spa","Spa & yoga"],["temp","Room"],["compass","Explore"],["cal","Reserve"]])}</div>
+  <div class="card" style="margin-top:12px;padding:4px 16px"><div class="row" style="padding-top:10px"><span class="sec" style="margin:0">Today at Hanalei Bay</span></div>
+  ${todayRow("7:00","Sunrise yoga","The lawn · 4 spots left","Join")}${todayRow("11:00","Farmers' market","Lobby courtyard","")}${todayRow("17:30","Sunset gathering","Rooftop · for guests","Join")}${todayRow("10:00","Pool cabana 4","Until 2 pm · charged to room","")}${todayRow("20:00","Dinner for two","Ocean terrace · reserved","")}</div>
+  <div class="blushbox row" style="margin-top:12px;padding:14px 16px;gap:12px"><span style="color:var(--moss)">${ic("clock",22,1.5)}</span><div style="flex:1"><div style="font-size:15px">Check-out Tuesday, 11 am</div><div class="mut" style="font-size:13px">Need longer? Ask for 1 pm in one tap.</div></div>${ic("chevR",16,1.5)}</div>
+  <div class="sec">Around you</div>
+  <div class="row" style="gap:10px"><div class="ph" style="flex:1;height:130px;border-radius:4px;${ph("mountain")}"></div><div class="ph" style="flex:1;height:130px;border-radius:4px;${ph("jungle")}"></div></div></div>`,
+ {cls:"tall",lt:1,tab:"home",stay:1,after:G("F2","Home becomes your stay","left:150px;top:200px")+G("F2","Key in one tap","left:200px;top:420px")+G("NEW","Dining, cabanas, experiences","left:150px;top:590px")+G("NEW","The day's plan, bookable","left:200px;top:640px")+`<span class="ann" style="background:#fff;color:#B3261E;right:12px;top:850px;box-shadow:0 2px 8px #0002;padding:4px 10px">First screen ends here</span>`});
+
+const s_key=()=>phone(`<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#5B7260,#2F3A2F 70%)"></div>
+ <div style="position:absolute;left:18px;right:18px;top:58px;color:#fff" class="row">${ic("chevL",24,1.5)}<span class="sp"></span><span class="t11">Room key</span><span class="sp"></span><span style="width:24px"></span></div>
+ <div style="position:absolute;left:36px;right:36px;top:128px;height:210px;border-radius:14px;background:linear-gradient(135deg,#495E4D,#30362C);box-shadow:0 30px 60px #0006,inset 0 0 0 1px #ffffff22;padding:20px;color:#fff;display:flex;flex-direction:column">
+  <div class="row">${logo1("#fff",.7)}<span class="sp"></span><span class="t11" style="font-size:10px;opacity:.8">Hanalei Bay</span></div><span class="sp"></span><div style="font-size:30px;font-weight:300">Room 214</div><div style="font-size:12.5px;opacity:.75">Santiago · until Tue Dec 1, 11:00</div></div>
+ <div style="position:absolute;left:0;right:0;top:390px;text-align:center;color:#fff"><div style="position:relative;width:150px;height:150px;margin:0 auto;display:grid;place-items:center"><span style="position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1px #ffffff44"></span><span style="position:absolute;inset:20px;border-radius:50%;box-shadow:0 0 0 1px #ffffff77"></span><span class="circ" style="width:70px;height:70px;background:#fff;color:var(--moss)">${ic("key",34,1.5)}</span></div>
+ <div style="font-size:19px;margin-top:14px">Hold your iPhone near the lock</div><div style="opacity:.75;font-size:14px;margin-top:4px">Works for the room, the gym and the pool gate</div></div>
+ <div style="position:absolute;left:22px;right:22px;bottom:48px;display:grid;gap:10px"><span class="btn blk">${ic("wallet",18,1.6)}Add to Apple Wallet</span><span class="btn owh">${ic("share",17,1.6)}Share a key with Ana</span></div>`,
+ {lt:1,after:G("F2","One screen, not a link in a pink box","left:90px;top:100px")+G("NEW","Key for whoever's with you","left:110px;top:672px")});
+
+const s_chat=()=>phone(`${hdr("Hanalei Bay team",{back:1,right:ic("info",22,1.5)})}<div style="position:absolute;left:0;right:0;top:98px;padding:8px 14px;background:var(--blush);font-size:13px" class="row">${ic("clock",17,1.6)}<span style="flex:1">Front desk is online · replies in about 2 min</span></div>
+ <div style="position:absolute;left:14px;right:14px;top:150px;display:flex;flex-direction:column;gap:8px">
+  <div class="mut" style="text-align:center;font-size:12px">Today 9:12 AM</div>
+  <div class="bub me">Hi! Could you bring two extra towels, and is there a table for dinner at 8 tonight?<div class="tr">${ic("check",13,2)}Read</div></div>
+  <div class="mut" style="font-size:12px;margin-top:6px">Keala · Front desk</div>
+  <div class="bub them">Of course, Santiago! Towels are on the way, about 10 minutes. I can hold the ocean terrace at 8:00 pm for two. Any allergies we should know about?</div>
+  <div class="bub me">No shellfish for my partner, please. Mahalo!<div class="tr">${ic("check",13,2)}Read</div></div>
+  <div class="bub them" style="font-size:14px;background:#fff;box-shadow:inset 0 0 0 1px #D3CEC9;max-width:86%"><div class="row" style="gap:10px"><span style="color:var(--moss)">${ic("dine",20,1.5)}</span><div style="flex:1"><div style="font-weight:500">Dinner · 8:00 pm · 2 guests</div><div class="mut" style="font-size:12.5px">Ocean terrace · no shellfish</div></div><span class="btn sm" style="height:30px;font-size:11px">Confirm</span></div></div>
+  <div class="bub them" style="font-size:14px;background:#fff;box-shadow:inset 0 0 0 1px #D3CEC9;max-width:86%"><div class="row" style="gap:10px"><span style="color:var(--moss)">${ic("bag",20,1.5)}</span><div style="flex:1"><div style="font-weight:500">2 towels → Room 214</div><div style="font-size:12.5px;color:#2F6B3E">On the way · 10 min</div></div></div></div></div>
+ <div style="position:absolute;left:0;right:0;bottom:0;padding:10px 14px 34px;background:#F3F0EC;border-top:1px solid #DAD5D0">
+  <div class="row" style="gap:6px;overflow:hidden">${["Late check-out","Book a cabana","Call a car","More towels"].map(t=>`<span class="chip">${t}</span>`).join("")}</div>
+  <div class="row" style="margin-top:10px"><div style="flex:1;background:#fff;border-radius:99px;padding:11px 16px;color:#9A968F;font-size:15px">Message the team</div><span class="circ" style="background:var(--moss);color:#fff">${ic("mic",20,1.6)}</span></div></div>`,
+ {stay:1,after:G("NEW","Reply time up front","left:150px;top:60px")+G("NEW","Requests become cards you confirm","left:20px;top:476px")+G("NEW","Shortcuts for common asks","left:120px;top:690px")});
+
+const s_staff=()=>phone(`<div style="position:absolute;left:0;right:0;top:0;height:110px;background:var(--forest);color:#fff;padding:58px 18px 0" class="row"><span class="t11">Guest messages</span><span class="sp"></span><span style="font-size:12px;opacity:.75">Team view</span></div>
+ <div style="position:absolute;left:14px;right:14px;top:124px" class="card"><div class="row" style="padding:12px 14px;border-bottom:1px solid #E6E1DC"><span class="circ" style="background:#C9A98F;color:#fff;width:38px;height:38px">S</span><div style="flex:1"><div style="font-size:15px;font-weight:500">Santiago · Room 214</div><div class="mut" style="font-size:12.5px">Mission member · night 2 of 3</div></div></div>
+ <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+  <div class="bub them" style="background:#EFECE8">Hi, could you bring two extra towels and book a dinner table for 8?<div class="tr" style="color:var(--moss);opacity:1">${ic("trans",13,1.6)}Translated from Spanish · See original</div></div>
+  <div class="bub me">Of course, Santiago! Towels in 10 minutes and your table for two at 8:00 pm is confirmed. Any allergies we should know about?<div class="tr">${ic("check",13,2)}Delivered in Spanish</div></div>
+  <div class="bub them" style="background:#EFECE8">No shellfish for my partner, please. Mahalo!<div class="tr" style="color:var(--moss);opacity:1">${ic("trans",13,1.6)}Translated from Spanish</div></div></div></div>
+ <div style="position:absolute;left:14px;right:14px;top:600px;display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="card" style="padding:12px"><div class="t11" style="font-size:10px" >Task</div><div style="font-size:14px;margin-top:4px">2 towels → 214</div><div style="font-size:12px;color:#2F6B3E;margin-top:4px">Housekeeping · on the way</div></div><div class="card" style="padding:12px"><div class="t11" style="font-size:10px">Booking</div><div style="font-size:14px;margin-top:4px">Dinner 8 pm · 2</div><div style="font-size:12px;color:#8E2A1F;margin-top:4px">Allergy: shellfish</div></div></div>`,
+ {lt:1,after:G("F1","The team works in English","left:120px;top:96px")+G("NEW","Allergy flagged, not lost in translation","left:30px;top:720px")});
+
+const s_talk=()=>phone(`<div style="position:absolute;left:0;right:0;top:0;height:50%;background:var(--forest);color:#fff;transform:rotate(180deg);padding:40px 24px 70px;display:flex;flex-direction:column">
+  <div class="row" style="font-size:13px;opacity:.75">${ic("globe",16,1.5)}English · front desk</div>
+  <div style="font-size:23px;line-height:1.3;margin-top:16px">Your car to Waimea Canyon is booked for 9 am tomorrow. Do you want breakfast to go?</div>
+  <span class="sp"></span><div class="row" style="justify-content:center"><span class="circ" style="width:62px;height:62px;background:#fff;color:var(--forest)">${ic("mic",28,1.6)}</span></div></div>
+ <div style="position:absolute;left:0;right:0;top:50%;height:1px;background:#0003"></div>
+ <div style="position:absolute;left:0;right:0;bottom:0;height:50%;padding:26px 24px 46px;display:flex;flex-direction:column">
+  <div class="row" style="font-size:13px" class="mut">${ic("globe",16,1.5)}<span class="mut">Español · tú</span><span class="sp"></span><span class="mut">${ic("x",20,1.6)}</span></div>
+  <div style="font-size:23px;line-height:1.3;margin-top:14px">Tu auto al Cañón Waimea está reservado para mañana a las 9. ¿Quieres el desayuno para llevar?</div>
+  <span class="sp"></span><div class="row" style="justify-content:center;gap:14px"><span class="circ" style="width:62px;height:62px;background:var(--moss);color:#fff">${ic("mic",28,1.6)}</span></div><div class="mut" style="text-align:center;font-size:13px;margin-top:8px">Toca y habla</div></div>`,
+ {lt:1,after:G("F1","Phone on the desk, each side reads its own","left:40px;top:396px")+G("NEW","Speak, don't type","left:150px;top:690px")});
+
+const dish=(img,n,d,p,tags)=>`<div class="row" style="padding:12px 0;border-bottom:1px solid #E2DDD8;align-items:flex-start;gap:12px"><div style="flex:1"><div style="font-size:15.5px">${n}</div><div class="mut" style="font-size:13px;margin-top:2px">${d}</div><div class="row" style="gap:6px;margin-top:6px">${tags.map(t=>`<span style="font-size:11px;background:#DCE6DC;color:#2F4A35;border-radius:4px;padding:2px 6px">${t}</span>`).join("")}</div></div><div style="text-align:right"><div class="ph" style="width:78px;height:78px;border-radius:4px;${img}"></div><div class="price" style="font-size:14.5px;margin-top:4px">${p}</div></div></div>`;
+const s_dine=()=>phone(`${hdr("In-room dining",{back:1})}<div style="position:absolute;left:16px;right:16px;top:100px">
+ <div class="row" style="gap:6px;overflow:hidden"><span class="chip on">Breakfast</span><span class="chip">All day</span><span class="chip">Drinks</span><span class="chip">Kids</span></div>
+ <div class="row mut" style="gap:8px;font-size:12.5px;margin-top:12px">${ic("clock",16,1.5)}Breakfast until 11 am · about 30 min to your room</div>
+ <div style="margin-top:4px">${dish(`background:linear-gradient(135deg,#6B3A5B,#C78FB0 60%,#E9D9A6)`,"Açaí bowl","Island fruit, macadamia granola, local honey","$18",["Vegan"])}${dish(`background:linear-gradient(135deg,#B85C38,#E7A77E 55%,#7C9A6B)`,"Ahi poke bowl","Fresh ahi, avocado, rice, Maui onion","$26",["Gluten-free"])}${dish(`background:linear-gradient(135deg,#7C9A6B,#C9D7A0 50%,#F1E3C2)`,"Avocado toast","Sourdough, farm egg, microgreens","$19",["Vegetarian"])}</div>
+ <div class="row mut" style="gap:8px;font-size:12.5px;margin-top:10px">${ic("info",16,1.5)}Allergies from your profile are added to every order.</div></div>
+ <div style="position:absolute;left:16px;right:16px;bottom:40px"><span class="btn" style="justify-content:space-between;padding:0 18px"><span>View order · 2</span><span class="price">$44 · 30 min</span></span></div>`,
+ {stay:1,after:G("NEW","Arrival time before you order","left:150px;top:150px")+G("NEW","Allergies carried over","left:110px;top:620px")});
+
+const s_room=()=>phone(`${hdr("Room 214",{back:1})}<div style="position:absolute;left:16px;right:16px;top:100px">
+ <div class="card" style="padding:20px;text-align:center"><div class="t11" style="font-size:11px" >Temperature</div><div class="row" style="justify-content:center;gap:26px;margin-top:8px"><span class="circ" style="box-shadow:inset 0 0 0 1px var(--a-line)">${ic("minus",20)}</span><div><div style="font-size:56px;font-weight:300;line-height:1">22°</div><div class="mut" style="font-size:13px">72°F · cooling</div></div><span class="circ" style="box-shadow:inset 0 0 0 1px var(--a-line)">${ic("plus",20)}</span></div></div>
+ <div class="sec">Light</div>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${[["sun","Morning",0],["bulb","Read",1],["wave","Sunset",0],["moon","Off",0]].map(([i,l,o])=>`<div class="card" style="padding:12px 4px;text-align:center;${o?"background:var(--moss);color:#fff":""}"><span style="${o?"":"color:var(--moss)"}">${ic(i,22,1.5)}</span><div style="font-size:12.5px;margin-top:4px">${l}</div></div>`).join("")}</div>
+ <div class="sec">TV</div>
+ <div class="card row" style="padding:12px 14px;gap:12px"><span class="circ" style="background:var(--moss);color:#fff">${ic("power",20,1.6)}</span><div style="flex:1"><div style="font-size:15px">On · Channel 12</div><div class="mut" style="font-size:12.5px">Volume 18 · Subtitles off</div></div><span class="circ" style="box-shadow:inset 0 0 0 1px var(--a-line);width:36px;height:36px">${ic("minus",16)}</span><span class="circ" style="box-shadow:inset 0 0 0 1px var(--a-line);width:36px;height:36px">${ic("plus",16)}</span></div>
+ <div class="card" style="padding:0 14px;margin-top:12px"><div class="li"><span style="color:var(--moss)">${ic("moon",22,1.5)}</span><span style="flex:1;font-size:15px">Do not disturb</span><span class="tgl off"></span></div><div class="li"><span style="color:var(--moss)">${ic("leaf",22,1.5)}</span><div style="flex:1"><div style="font-size:15px">Skip housekeeping today</div><div class="mut" style="font-size:12.5px">Saves water and energy</div></div><span class="tgl"></span></div></div></div>`,
+ {stay:1,after:G("NEW","One room screen","left:200px;top:62px")+G("NEW","Sustainability as a choice","left:120px;top:770px")});
+
+const s_explore=()=>phone(`<div class="ph" style="height:300px;${ph("mountain")}"></div><div style="position:absolute;inset:0 0 auto;height:300px;background:linear-gradient(#0004,#0000 40%,#0009)"></div>
+ <div style="position:absolute;left:20px;right:20px;top:220px;color:#fff"><div class="t11">Concierge picks</div><div style="font-size:26px;line-height:1.15">The north shore, by our team</div></div>
+ <div style="position:absolute;left:16px;right:16px;top:316px">
+ <div class="card" style="padding:0 14px">${[["wave","Hanalei Pier at sunrise","0.8 mi · walk","Directions"],["car","Waimea Canyon lookout","1 h 50 min · we book the car","Book"],["leaf","Limahuli Garden tour","15 min · guided, mornings","Book"]].map(([i,t,s,c])=>`<div class="li"><span style="color:var(--moss)">${ic(i,22,1.5)}</span><div style="flex:1"><div style="font-size:15px">${t}</div><div class="mut" style="font-size:12.5px">${s}</div></div><span class="btn out sm" style="height:32px;font-size:11px">${c}</span></div>`).join("")}</div>
+ <div class="blushbox" style="padding:14px 16px;margin-top:12px"><div class="row"><span class="t11" style="font-size:11px">Words to know</span><span class="sp"></span><span style="color:var(--moss)">${ic("leaf",20,1.5)}</span></div>
+ ${[["Aloha","Hello, goodbye, love"],["Mahalo","Thank you"],["ʻOno","Delicious"]].map(([a,b])=>`<div class="row" style="margin-top:8px;font-size:15px"><b style="font-weight:500;width:90px">${a}</b><span class="mut">${b}</span></div>`).join("")}</div>
+ <div class="card row" style="margin-top:12px;padding:12px 14px;gap:12px"><span style="color:var(--moss)">${ic("chat",22,1.5)}</span><div style="flex:1"><div style="font-size:15px">Talk to our concierge</div><div class="mut" style="font-size:12.5px">Plan a full day, we book it for you</div></div>${ic("chevR",16,1.5)}</div></div>`,
+ {lt:1,tab:"explore",stay:1,after:G("NEW","Local picks you can book","left:150px;top:350px")+G("NEW","A little local culture","left:150px;top:520px")});
+
+const s_live=()=>phone(`${lockBg("woman")}<div style="position:absolute;left:12px;right:12px;top:300px;display:grid;gap:8px">
+ <div style="background:#1c1c1ee6;border-radius:24px;padding:14px 16px;color:#fff;backdrop-filter:blur(10px);font-family:-apple-system,system-ui,sans-serif"><div class="row" style="gap:12px"><span style="width:34px;height:34px;border-radius:9px;background:var(--moss);display:grid;place-items:center;font-family:Georgia,serif;font-size:19px">1</span><div style="flex:1"><b style="font-size:15px">Room 214 · Hanalei Bay</b><div style="font-size:12.5px;opacity:.7">Night 2 of 3 · check-out Tue 11 am</div></div><span class="circ" style="background:#fff;color:var(--moss);width:44px;height:44px">${ic("key",22,1.6)}</span></div>
+ <div class="row" style="margin-top:12px;font-size:13px;gap:8px;opacity:.9">${ic("yoga",16,1.6)}Sunrise yoga in 25 min · The lawn</div></div>
+ ${notif("Breakfast is on the way","Açaí bowl and coffee reach Room 214 in 8 minutes.","1m ago")}</div>`,
+ {lt:1,t:"",after:G("NEW","Live Activity: key and today's next thing","left:60px;top:250px")});
+
+const s_out=()=>phone(`${hdr("Check out",{back:1})}<div style="position:absolute;left:16px;right:16px;top:100px">
+ <div style="font-size:24px;line-height:1.2">Mahalo for staying, Santiago</div><div class="mut" style="font-size:14.5px;margin-top:4px">Review your folio, then leave whenever you're ready.</div>
+ <div class="card" style="padding:2px 16px;margin-top:14px">${[["Room · 3 nights","$1,647.00"],["In-room dining · 2","$88.00"],["Spa · Sunrise yoga","$0.00"],["Taxes & fees","$267.40"]].map(([k,v])=>`<div class="li" style="font-size:15px"><span style="flex:1">${k}</span><span class="price">${v}</span></div>`).join("")}<div class="li" style="font-size:17px"><span style="flex:1;font-weight:500">Total</span><span class="price" style="font-weight:500">$2,002.40</span></div></div>
+ <div class="mut" style="font-size:12.5px;margin-top:6px">Charged to Apple Pay on file. Folio sent by email.</div>
+ <div class="card" style="padding:0 14px;margin-top:12px">${[["clock","Late check-out until 1 pm","$— · ask"],["bag","Store my luggage",""],["car","Car to Līhuʻe airport","45 min"]].map(([i,t,s])=>`<div class="li"><span style="color:var(--moss)">${ic(i,22,1.5)}</span><span style="flex:1;font-size:15px">${t}</span><span class="mut" style="font-size:13px">${s}</span>${ic("chevR",16,1.5)}</div>`).join("")}</div>
+ <span class="btn" style="margin-top:16px">Check out now</span></div>`,
+ {stay:1,after:G("NEW","Folio before you leave","left:190px;top:62px")+G("NEW","The last-day errands","left:190px;top:470px")});
+
+/* ======================= FLOW 5 · AFTER THE STAY ======================= */
+const p_home=()=>phone(`${hdr("",{right:ic("bell",22,1.5)})}<div style="position:absolute;left:16px;right:16px;top:100px">
+ <div style="font-size:26px;line-height:1.15">Welcome home, Santiago</div>
+ <div style="margin-top:14px;border-radius:8px;overflow:hidden;position:relative" class="card"><div class="ph" style="height:170px;${ph("woman","background-position:center 15%")}"></div><div style="padding:16px"><div class="t11" style="font-size:11px">Hanalei Bay · Nov 28 – Dec 1</div><div style="font-size:19px;margin-top:4px">How was your stay?</div><div style="margin-top:12px">${leaves(0,34)}</div><div class="mut" style="font-size:12.5px;margin-top:8px">Takes a minute.</div></div></div>
+ <div class="row" style="gap:8px;margin-top:12px"><span class="btn out sm" style="flex:1;height:44px">${ic("doc",17,1.6)}Folio</span><span class="btn out sm" style="flex:1;height:44px">${ic("share",17,1.6)}Stay recap</span></div>
+ <div class="sec">Where to next?</div>
+ <div class="card row" style="padding:12px 14px">${ic("search",20,1.6)}<span style="font-size:15.5px">Search sanctuaries</span></div></div>`,
+ {tab:"home",after:G("F6","Rating is the first thing after you leave","left:120px;top:400px")});
+
+const aspect=(l,n)=>`<div class="row" style="padding:9px 0"><span style="flex:1;font-size:15px">${l}</span><span class="row" style="gap:5px">${[1,2,3,4,5].map(k=>`<i style="width:22px;height:22px;border-radius:50%;${k<=n?"background:var(--moss)":"box-shadow:inset 0 0 0 1.5px #C4BEB8"}"></i>`).join("")}</span></div>`;
+const p_rate=()=>phone(`${hdr("Your stay",{right:ic("x",22,1.5)})}<div style="position:absolute;left:18px;right:18px;top:100px">
+ <div style="text-align:center"><div class="t11" style="font-size:11px">Hanalei Bay</div><div style="font-size:22px;margin-top:4px">How was it overall?</div><div style="margin-top:12px;display:flex;justify-content:center">${leaves(4,38)}</div><div class="mut" style="font-size:13px;margin-top:4px">Great</div></div>
+ <div class="card" style="padding:4px 16px;margin-top:14px">${aspect("Room",5)}${aspect("Food & drink",5)}${aspect("The team",5)}${aspect("Check-in",2)}</div>
+ <div class="sec">Anyone make your stay?</div>
+ <div class="row" style="gap:6px;flex-wrap:wrap"><span class="chip on">${ic("heart",14,1.8)}Keala · Front desk</span><span class="chip">Malia · Yoga</span><span class="chip">${ic("plus",14)}Someone else</span></div>
+ <div class="card" style="padding:12px 14px;margin-top:14px;font-size:15px;min-height:84px">The team was amazing and the view was unforgettable. Check-in took a while.</div>
+ <div class="row mut" style="gap:6px;font-size:12.5px;margin-top:6px">${ic("lock",15,1.5)}Shared with the Hanalei Bay team only</div>
+ <span class="btn" style="margin-top:14px">Send</span></div>`,
+ {after:G("F6","Quick taps, then detail","left:30px;top:222px")+G("NEW","Thank a team member by name","left:110px;top:560px")+G("NEW","Private by default","left:200px;top:700px")});
+
+const p_recap=()=>phone(`<div style="position:absolute;inset:0;background:var(--forest)"></div>
+ <div style="position:absolute;left:18px;right:18px;top:58px;color:#fff" class="row">${ic("x",22,1.6)}<span class="sp"></span><span class="t11" style="font-size:11px">Stay recap</span><span class="sp"></span><span style="width:22px"></span></div>
+ <div style="position:absolute;left:34px;right:34px;top:104px;height:560px;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px #0007">
+  <div class="ph" style="position:absolute;inset:0;${ph("woman","background-position:center 15%")}"></div><div style="position:absolute;inset:0;background:linear-gradient(#0003,#0000 30%,#000d)"></div>
+  <div style="position:absolute;left:0;right:0;top:20px;display:flex;justify-content:center">${logo1("#fff",.8)}</div>
+  <div style="position:absolute;left:20px;right:20px;bottom:20px;color:#fff"><div class="cap1" style="font-size:20px;letter-spacing:.16em">Hanalei Bay</div><div style="font-size:13px;opacity:.85">Nov 28 – Dec 1, 2026</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;border-top:1px solid #ffffff55;padding-top:14px">${[["3","nights"],["2","sunrises"],["1","yoga class"]].map(([n,l])=>`<div><div style="font-size:30px;font-weight:300;line-height:1">${n}</div><div style="font-size:12px;opacity:.85">${l}</div></div>`).join("")}</div>
+  <div style="margin-top:14px">${mission(0,34)}</div></div></div>
+ <div style="position:absolute;left:22px;right:22px;bottom:44px;display:grid;grid-template-columns:1fr 1fr;gap:10px"><span class="btn wh sm" style="height:48px">${ic("share",17,1.6)}Share</span><span class="btn owh sm" style="height:48px">Save image</span></div>`,
+ {lt:1,after:G("F5","Made for Stories, carries the brand","left:90px;top:96px")});
+
+const p_detail=()=>phone(`<div class="ph" style="height:260px;${ph("mountain")}"></div><div style="position:absolute;inset:0 0 auto;height:260px;background:linear-gradient(#0005,#000a)"></div>
+ <div style="position:absolute;left:16px;right:16px;top:56px" class="row">${circBtn("chevL")}<span class="sp"></span>${circBtn("share")}</div>
+ <div style="position:absolute;left:20px;right:20px;top:170px;color:#fff"><div class="cap1" style="font-size:20px;letter-spacing:.16em">Hanalei Bay</div><div style="font-size:14px;opacity:.9">Sat Nov 28 – Tue Dec 1, 2026 · Room 214</div></div>
+ <div style="position:absolute;left:16px;right:16px;top:276px">
+ <div class="card row" style="padding:14px 16px;gap:12px"><span style="color:#2F6B3E">${ic("check",22,2)}</span><div style="flex:1"><div style="font-size:15px">You rated it 4 of 5</div><div class="mut" style="font-size:12.5px">Keala got your thanks</div></div>${leaves(4,16)}</div>
+ <div class="card" style="padding:0 14px;margin-top:12px">${[["doc","Folio & receipts","PDF · $2,002.40"],["dine","What you ordered","Rebook your favourites"],["bag","Left something behind?","Message the team"],["heart","Your preferences","Saved for next time"]].map(([i,t,s])=>`<div class="li"><span style="color:var(--moss)">${ic(i,22,1.5)}</span><div style="flex:1"><div style="font-size:15px">${t}</div><div class="mut" style="font-size:12.5px">${s}</div></div>${ic("chevR",16,1.5)}</div>`).join("")}</div>
+ <div class="blushbox" style="padding:16px;margin-top:12px"><div style="font-size:17px">Come back to Hanalei Bay</div><div class="mut" style="font-size:13.5px;margin-top:2px">Same room, your member rate, your preferences ready.</div><span class="btn" style="margin-top:12px">See dates</span></div></div>`,
+ {lt:1,after:G("F6","Folio, lost and found, rebook","left:150px;top:430px")});
+
+/* ======================= FLOW 6 · ONE APP, NOT A WEBSITE ======================= */
+const n_story=()=>phone(`<div class="ph" style="height:380px;${ph("moss","background-position:center 30%")}"></div><div style="position:absolute;inset:0 0 auto;height:380px;background:linear-gradient(#0004,#0000 40%,#000a)"></div>
+ <div style="position:absolute;left:16px;right:16px;top:56px" class="row">${circBtn("chevL")}<span class="sp"></span>${circBtn("share")}</div>
+ <div style="position:absolute;left:20px;right:20px;top:290px;color:#fff"><div class="t11">Our story</div><div style="font-size:28px;line-height:1.12">Nature is everything</div></div>
+ <div style="position:absolute;left:20px;right:20px;top:400px">
+ <p style="font-size:16px;color:#3A3B36;line-height:1.5">Our sanctuaries serve as both catalysts and comfort, offering exquisite escapes that bring the outside in.</p>
+ <div class="sec">Read next</div>
+ <div class="row" style="gap:10px"><div style="flex:1"><div class="ph" style="height:110px;border-radius:4px;${ph("mountain")}"></div><div style="font-size:14px;margin-top:6px">Nature is everything</div></div><div style="flex:1"><div class="ph" style="height:110px;border-radius:4px;${ph("hand")}"></div><div style="font-size:14px;margin-top:6px">Sustainability comes naturally</div></div></div>
+ <span class="btn out" style="margin-top:16px">Find a sanctuary</span></div>`,
+ {lt:1,after:G("F3","Same app, same tab bar, loads instantly","left:60px;top:240px")+G("F9","Sentence case for reading","left:150px;top:470px")});
+
+const n_explore=()=>phone(`${hdr("Explore")}<div style="position:absolute;left:16px;right:16px;top:100px">
+ <div class="row" style="gap:6px;overflow:hidden"><span class="chip on">All</span><span class="chip">Sanctuaries</span><span class="chip">Dine</span><span class="chip">Wellness</span><span class="chip">Field Guide</span></div>
+ <div class="ph" style="height:200px;border-radius:4px;margin-top:14px;${ph("jungle")}"><div style="position:absolute;left:14px;bottom:12px;color:#fff"><div class="t11" style="font-size:10.5px">Field Guide</div><div style="font-size:19px">Into the wild</div></div></div>
+ <div class="card" style="padding:0 14px;margin-top:12px">${[["bed","Sanctuaries","12 hotels, on a map"],["dine","Restaurants & bars","Every hotel, one list"],["spa","Wellness","Classes you can book"],["people","Gather","Events and meetings"],["gift","Shop Goodthings","Opens the shop"]].map(([i,t,s])=>`<div class="li"><span style="color:var(--moss)">${ic(i,22,1.5)}</span><div style="flex:1"><div style="font-size:15px">${t}</div><div class="mut" style="font-size:12.5px">${s}</div></div>${ic("chevR",16,1.5)}</div>`).join("")}</div></div>`,
+ {tab:"explore",after:G("F7","The More grid becomes one Explore tab","left:60px;top:400px")});
+
+/* ======================= LANGUAGE SETTING ======================= */
+const m_lang=()=>phone(`${hdr("Language & currency",{back:1})}<div style="position:absolute;left:16px;right:16px;top:100px">
+ <div class="sec" style="margin-top:4px">App language</div>
+ <div class="card" style="padding:0 16px">${[["English","Matches your iPhone",1],["Español","",0],["Português","",0],["Français","",0],["Deutsch","",0],["Italiano","",0],["日本語","Japanese",0],["中文","Chinese",0],["한국어","Korean",0]].map(([l,s,o])=>`<div class="li" style="padding:11px 0"><div style="flex:1"><div style="font-size:15.5px">${l}</div>${s?`<div class="mut" style="font-size:12px">${s}</div>`:""}</div>${o?`<span style="color:var(--moss)">${ic("check",20,2)}</span>`:""}</div>`).join("")}</div>
+ <div class="card row" style="padding:12px 16px;margin-top:12px"><div style="flex:1"><div style="font-size:15px">Translate chat with the team</div><div class="mut" style="font-size:12.5px">Write in your language, they read theirs</div></div><span class="tgl"></span></div>
+ <div class="card row" style="padding:12px 16px;margin-top:8px"><span style="flex:1;font-size:15px">Currency</span><span class="mut">USD $</span>${ic("chevR",16,1.5)}</div></div>`,
+ {tab:"me",after:G("F1","Any language, one tap","left:150px;top:96px")+G("F1","Chat translation, optional","left:120px;top:640px")});
+
+/* ======================= RESERVE DURING THE STAY ======================= */
+const resRow=(img,t,s,meta,cta="Book")=>`<div class="card row" style="padding:0;overflow:hidden;gap:0;margin-bottom:10px"><div class="ph" style="width:96px;height:96px;flex:none;${img}"></div><div style="padding:10px 12px;flex:1"><div style="font-size:15px">${t}</div><div class="mut" style="font-size:12.5px">${s}</div><div style="font-size:12.5px;color:#2F6B3E;margin-top:4px">${meta}</div></div><span style="padding-right:12px"><span class="btn out sm" style="height:32px;font-size:11px">${cta}</span></span></div>`;
+const r_hub=()=>phone(`${hdr("Reserve")}<div style="position:absolute;left:16px;right:16px;top:100px">
+ <div class="row" style="gap:6px;overflow:hidden"><span class="chip on">All</span><span class="chip">${ic("dine",14,1.6)}Dining</span><span class="chip">${ic("sun",14,1.6)}Cabanas</span><span class="chip">${ic("spa",14,1.6)}Spa</span><span class="chip">${ic("compass",14,1.6)}Experiences</span></div>
+ <div class="sec">Tonight</div>
+ ${resRow(ph("hand"),"Ocean terrace dinner","Farm-to-table · 5:30–9:30 pm","4 tables left","Reserve")}
+ <div class="sec">Tomorrow</div>
+ ${resRow("background:linear-gradient(160deg,#7FB3B5,#CFE3DA 55%,#E9DFCB)","Pool cabana","Half or full day · shade, towels, service","3 of 8 open")}
+ ${resRow(ph("mountain"),"Hanalei River paddle","Guided · 2 h · sunrise","6 spots at 6:30 am")}
+ ${resRow(ph("jungle"),"Garden massage","60 or 90 min · open-air spa","10 am, 2 pm, 4 pm")}
+ ${resRow(ph("moss","background-position:center 40%"),"Farm tour & tasting","Hosted by our chef · 1.5 h","Thu 3 pm")}</div>`,
+ {tab:"home",stay:1,after:G("NEW","Everything bookable in one place","left:120px;top:96px")+G("NEW","Live availability","left:200px;top:290px")});
+
+const slot=(t,o)=>`<span style="height:42px;border-radius:4px;display:grid;place-items:center;font-size:14.5px;${o==="on"?"background:var(--moss);color:#fff":o==="off"?"color:#B9B3AC;text-decoration:line-through;box-shadow:inset 0 0 0 1px #E2DDD8":"background:var(--card);box-shadow:inset 0 0 0 1px var(--a-line)"}">${t}</span>`;
+const r_dine=()=>phone(`<div class="ph" style="height:230px;${ph("hand")}"></div><div style="position:absolute;inset:0 0 auto;height:230px;background:linear-gradient(#0005,#0000 40%,#000a)"></div>
+ <div style="position:absolute;left:16px;right:16px;top:56px" class="row">${circBtn("chevL")}<span class="sp"></span>${circBtn("share")}</div>
+ <div style="position:absolute;left:20px;right:20px;top:168px;color:#fff"><div class="t11" style="font-size:11px">Dining</div><div style="font-size:24px">Ocean terrace dinner</div></div>
+ <div style="position:absolute;left:16px;right:16px;top:246px">
+ <div class="card row" style="padding:10px 14px">${ic("people",20,1.5)}<span style="flex:1;font-size:15px">Guests</span><span class="circ" style="width:32px;height:32px;box-shadow:inset 0 0 0 1px var(--a-line)">${ic("minus",16)}</span><span style="width:26px;text-align:center;font-size:17px">2</span><span class="circ" style="width:32px;height:32px;box-shadow:inset 0 0 0 1px var(--a-line)">${ic("plus",16)}</span></div>
+ <div class="row" style="gap:6px;margin-top:12px"><span class="chip on" style="flex:1;justify-content:center;border-radius:4px">Tonight</span><span class="chip" style="flex:1;justify-content:center;border-radius:4px">Mon</span><span class="chip" style="flex:1;justify-content:center;border-radius:4px">Tue</span></div>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px">${[["5:30",""],["6:00","off"],["6:30","off"],["7:00",""],["7:30","off"],["8:00","on"],["8:30",""],["9:00",""]].map(([t,o])=>slot(t,o)).join("")}</div>
+ <div class="sec">Seating</div>
+ <div class="row" style="gap:6px"><span class="chip on">Terrace, ocean view</span><span class="chip">Indoors</span><span class="chip">Bar</span></div>
+ <div class="card row" style="padding:12px 14px;margin-top:12px;gap:12px"><span style="color:#8E2A1F">${ic("info",20,1.6)}</span><div style="flex:1"><div style="font-size:14.5px">No shellfish for 1 guest</div><div class="mut" style="font-size:12px">From your profile · sent to the kitchen</div></div><span class="mut" style="font-size:13px">Edit</span></div>
+ <span class="btn" style="margin-top:14px">Reserve 8:00 pm · 2 guests</span></div>`,
+ {lt:1,stay:1,after:G("NEW","Real times, booked ones crossed out","left:110px;top:196px")+G("NEW","Allergies from your profile","left:150px;top:466px")});
+
+const cab=(x,y,n,st)=>`<g transform="translate(${x} ${y})"><rect width="44" height="38" rx="4" fill="${st==="on"?"#495E4D":st==="off"?"#D3CEC9":"#FBFAF8"}" stroke="${st==="off"?"#C4BEB8":"#495E4D"}" stroke-width="1.5"/><path d="M4 12 L22 3 L40 12" fill="none" stroke="${st==="on"?"#fff":st==="off"?"#A9A39C":"#495E4D"}" stroke-width="1.5"/><text x="22" y="30" text-anchor="middle" font-size="13" font-family="Jost,sans-serif" fill="${st==="on"?"#fff":st==="off"?"#8A867F":"#1F211D"}">${n}</text></g>`;
+const r_cabana=()=>phone(`${hdr("Pool cabanas",{back:1})}<div style="position:absolute;left:16px;right:16px;top:100px">
+ <div class="row" style="gap:6px"><span class="chip on" style="flex:1;justify-content:center;border-radius:4px">Tomorrow</span><span class="chip" style="flex:1;justify-content:center;border-radius:4px">Tue</span></div>
+ <div class="card" style="margin-top:12px;padding:10px;overflow:hidden"><svg viewBox="0 0 338 250" width="100%" aria-label="Pool map with eight cabanas">
+  <rect x="0" y="0" width="338" height="34" fill="#9CC3C6"/><text x="169" y="22" text-anchor="middle" font-size="11" letter-spacing="3" font-family="Jost,sans-serif" fill="#2F4A4C">OCEAN · HANALEI BAY</text>
+  <rect x="0" y="34" width="338" height="216" fill="#EAE4D8"/>
+  <path d="M80 110 C 80 80, 140 74, 180 86 C 230 100, 262 90, 270 120 C 280 160, 240 186, 190 180 C 150 176, 120 196, 96 180 C 70 164, 80 140, 80 110 Z" fill="#A9D3D2" stroke="#7FB3B5" stroke-width="2"/>
+  <text x="176" y="140" text-anchor="middle" font-size="11" letter-spacing="2" font-family="Jost,sans-serif" fill="#2F4A4C">POOL</text>
+  ${cab(14,52,1,"off")}${cab(14,104,2,"")}${cab(14,156,3,"off")}${cab(284,52,4,"on")}${cab(284,104,5,"")}${cab(284,156,6,"off")}${cab(110,204,7,"")}${cab(190,204,8,"off")}
+ </svg><div class="row mut" style="gap:14px;font-size:12px;padding:4px 4px 0"><span class="row" style="gap:5px"><i style="width:12px;height:12px;border-radius:3px;background:#495E4D"></i>Selected</span><span class="row" style="gap:5px"><i style="width:12px;height:12px;border-radius:3px;box-shadow:inset 0 0 0 1.5px #495E4D"></i>Open</span><span class="row" style="gap:5px"><i style="width:12px;height:12px;border-radius:3px;background:#D3CEC9"></i>Booked</span></div></div>
+ <div class="sec">Cabana 4 · ocean side</div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${[["Morning","9–1","$150",1],["Afternoon","1–5","$150",0],["Full day","9–5","$250",0]].map(([a,b,c,o])=>`<div class="card" style="padding:10px;text-align:center;${o?"box-shadow:0 0 0 2px var(--moss)":""}"><div style="font-size:14px">${a}</div><div class="mut" style="font-size:12px">${b}</div><div class="price" style="font-size:16px;margin-top:4px">${c}</div></div>`).join("")}</div>
+ <div class="mut" style="font-size:12.5px;margin-top:10px">Includes shade, towels, chilled water, fruit and poolside service. Food and drinks charged to your room.</div>
+ <span class="btn" style="margin-top:14px">Book cabana 4 · $150</span></div>`,
+ {stay:1,after:G("NEW","Pick your spot on the map","left:150px;top:200px")+G("NEW","Charged to your room","left:150px;top:712px")});
+
+const r_exp=()=>phone(`<div class="ph" style="height:300px;${ph("mountain")}"></div><div style="position:absolute;inset:0 0 auto;height:300px;background:linear-gradient(#0004,#0000 40%,#000a)"></div>
+ <div style="position:absolute;left:16px;right:16px;top:56px" class="row">${circBtn("chevL")}<span class="sp"></span>${circBtn("share")}${circBtn("heart")}</div>
+ <div style="position:absolute;left:20px;right:20px;top:220px;color:#fff"><div class="t11" style="font-size:11px">Experience</div><div style="font-size:24px;line-height:1.15">Hanalei River paddle at sunrise</div></div>
+ <div style="position:absolute;left:16px;right:16px;top:316px">
+ <div class="row" style="gap:14px;font-size:13.5px" class="mut"><span class="row mut" style="gap:5px">${ic("clock",16,1.5)}2 hours</span><span class="row mut" style="gap:5px">${ic("people",16,1.5)}Up to 6</span><span class="row mut" style="gap:5px">${ic("pin",16,1.5)}Lobby pickup</span></div>
+ <p style="font-size:14.5px;color:#3A3B36;margin-top:10px">Paddle the quiet river into the valley with a local guide as the light comes over the mountains. Boards, water and a light breakfast included.</p>
+ <div class="sec">Choose a time</div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${[["Mon","6:30 am","on"],["Tue","6:30 am",""],["Tue","4:00 pm",""]].map(([d,t,o])=>`<div class="card" style="padding:10px;text-align:center;${o?"box-shadow:0 0 0 2px var(--moss)":""}"><div class="mut" style="font-size:12px">${d}</div><div style="font-size:15px">${t}</div></div>`).join("")}</div>
+ <div class="card row" style="padding:10px 14px;margin-top:10px">${ic("people",20,1.5)}<span style="flex:1;font-size:15px">Guests</span><span style="font-size:17px;margin-right:6px">2</span><span class="mut">${ic("chevD",16,1.6)}</span></div>
+ <div class="mut" style="font-size:12.5px;margin-top:8px">Free cancellation until 6 pm the day before.</div></div>
+ <div style="position:absolute;left:0;right:0;bottom:0;background:#F3F0EC;border-top:1px solid #DAD5D0;padding:12px 18px 34px" class="row"><div style="flex:1"><div class="mut" style="font-size:12px">2 guests</div><div style="font-size:19px;font-weight:500" class="price">$190</div></div><span class="btn" style="flex:1.4;height:46px;font-size:13px">Book · charge room</span></div>`,
+ {lt:1,after:G("NEW","What, how long, where to meet","left:120px;top:178px")+G("NEW","Cancellation in plain words","left:120px;top:640px")});
+
+const planRow=(t,n,s,i,st)=>`<div class="row" style="align-items:flex-start;gap:12px;padding:10px 0"><span class="price" style="width:58px;font-size:14px;padding-top:2px">${t}</span><div style="display:flex;flex-direction:column;align-items:center;align-self:stretch"><span class="circ" style="width:32px;height:32px;background:${st==="done"?"#DCE6DC":"var(--moss)"};color:${st==="done"?"#2F4A35":"#fff"}">${ic(i,17,1.6)}</span><i style="flex:1;width:1.5px;background:#D3CEC9;margin-top:4px"></i></div><div style="flex:1;padding-bottom:6px"><div style="font-size:15px;${st==="done"?"color:#8A867F":""}">${n}</div><div class="mut" style="font-size:12.5px">${s}</div></div></div>`;
+const r_plan=()=>phone(`${hdr("Your plan",{right:ic("cal",22,1.5)})}<div style="position:absolute;left:16px;right:16px;top:100px">
+ <div class="card row" style="padding:12px 14px;gap:12px;background:#DCE6DC"><span style="color:#2F6B3E">${ic("check",22,2)}</span><div style="flex:1"><div style="font-size:15px">Cabana 4 is yours tomorrow</div><div class="mut" style="font-size:12.5px">9 am – 1 pm · $150 charged to Room 214</div></div></div>
+ <div class="sec">Today · Sunday</div>
+ <div class="card" style="padding:4px 14px">${planRow("7:00","Sunrise yoga","The lawn · done","yoga","done")}${planRow("8:00 pm","Ocean terrace dinner","2 guests · no shellfish","dine","")}</div>
+ <div class="sec">Tomorrow · Monday</div>
+ <div class="card" style="padding:4px 14px">${planRow("6:30","Hanalei River paddle","Meet in the lobby at 6:15","wave","")}${planRow("9:00","Pool cabana 4","Until 1 pm","sun","")}${planRow("2:00 pm","Garden massage","60 min · open-air spa","spa","")}</div>
+ <div class="row" style="gap:8px;margin-top:12px"><span class="btn out sm" style="flex:1;height:44px">${ic("plus",17,1.6)}Add something</span><span class="btn out sm" style="flex:1;height:44px">${ic("cal",17,1.6)}Add to Calendar</span></div></div>`,
+ {stay:1,tab:"trips",after:G("NEW","Confirmation lands in one plan","left:150px;top:60px")+G("NEW","Reminders before each one","left:190px;top:300px")});
+
+/* ---------- part banners ---------- */
+const PARTS={today:["Part 1","The app today","Every screen from the recording, in order, then the main issues ranked by how much they cost a guest."],proposed:["Part 2","The proposed app","One app across five guest states, plus booking during the stay. Green callouts point back to the issues they fix."],ref:["Part 3","Reference","Language support, the design system, and what still needs a recording."]};
+
+/* ======================= FLOWS ======================= */
+const B="built",K="keep",N="new";
+const FLOWS=[
+ {id:"today",part:"today",title:"Today, screen by screen",note:"Frames from a recording of version 2.41, in the order they were tapped: launch, Home, My Stays, Book, More, Profile and About Us. Red callouts match the issues table that follows.",shots:[
+  [K,"Splash","'Into the wild' with the Mission script. Beautiful and on brand.",today("t_splash",ann("ok","✓","Keep: the mood","left:140px;top:420px")),""],
+  [B,"Home, loading","'Welcome home' and a column of twelve city names over one photo.",today("t_welcome0",E("F5","Twelve names, nothing to tap into","left:120px;top:420px")+E("F9","11px tracked caps","left:150px;top:640px")),"F5 · F9"],
+  [B,"Home","A second later the greeting swaps in and the list moves down.",today("t_home",E("F10","Greeting swaps in, list reflows","left:120px;top:120px")+E("F4","No way to book from Home","left:110px;top:560px")),"F4 · F10"],
+  [B,"My Stays","Check-in and key are two underlined links, shown with nothing booked. The past stay is a card that ends at 'Checked out'.",today("t_stays",E("F2","Check-in and key as text links","left:110px;top:200px")+E("F2","Shown with nothing booked","left:150px;top:300px")+E("F6","Ends here: no folio, rating or rebook","left:40px;top:620px")),"F2 · F6"],
+  [B,"Book","A blank page with one dropdown.",today("t_book",E("F4","'Select Hotel' and nothing else","left:120px;top:180px")),"F4"],
+  [B,"More","A full-screen grid over the tabs; 'Home' is in it again.",today("t_more",E("F7","Second menu, duplicates tabs","left:120px;top:330px")),"F7"],
+  [B,"More, a second later","'Language' appears and pushes the list down.",today("t_more2",E("F1","Language buried, pops in late","left:150px;top:690px")),"F1 · F7"],
+  [B,"My Profile","The Mission card and four rows. A grey block while it loads.",today("t_profile",E("F8","Grey placeholder","left:150px;top:350px")+ann("ok","✓","Keep: member card","left:150px;top:500px")),"F8"],
+  [B,"About, loading","Grey boxes for about two seconds.",today("t_about_load",E("F8","Grey boxes","left:150px;top:300px")),"F8"],
+  [B,"About","The moss '1' and thin placeholders still loading.",today("t_about",E("F8","Images still loading","left:150px;top:700px")),"F8"],
+  [B,"Web view, loading","'Our story' opens the website: a dark green screen over a dimmed page.",today("t_web_load",E("F3","Web view loading","left:150px;top:440px")),"F3"],
+  [B,"Web view","The website's own menu under a 'CLOSE' bar.",today("t_web",E("F3","Second menu, no tab bar","left:20px;top:150px")+E("F3","Badge over the title","left:180px;top:800px")),"F3"]]},
+ {id:"issues",part:"today",title:"Main issues today",note:"Every finding from the recording and the App Store listing, ranked by how much it costs a guest. 'See' jumps to the proposed fix.",html:reviewHTML},
+ {id:"guest",part:"proposed",title:"First look, not signed in",note:"Opens in the phone's language with a way to change it, leads with search and photography, and makes every hotel shareable.",shots:[
+  [N,"Welcome","Language set from the phone, with a picker. Explore or sign in.",g_lang,"Fixes F1 · F5"],
+  [N,"Discover","Search first, the brand story as a hero, sanctuaries as photos.",g_home,"Fixes F3 · F5"],
+  [N,"Hotel page","Native and shareable, with bookable extras up front.",g_hotel,"Fixes F5"],
+  [N,"Share","A rich link that opens the hotel in the app, or on the web.",g_share,"Fixes F5"],
+  [N,"Join Mission","The membership pitch, using features the app already has.",g_join,""]]},
+ {id:"member",part:"proposed",title:"Signed in, nothing booked",note:"Booking starts on Home, the last stay becomes a reason to return, and Profile and More fold into one 'Me' tab with language in plain sight.",shots:[
+  [N,"Home, member","Greeting, Mission card, search, and your last hotel at your rate.",m_home,"Fixes F4 · F6 · F10"],
+  [N,"Book","Hotel, dates and guests on one screen.",m_book,"Fixes F4"],
+  [N,"Choose a room","Member rate first, in your currency.",m_rooms,""],
+  [N,"Booked","What happens next, and share the trip.",m_confirm,"Fixes F2"],
+  [N,"Trips, empty","A clear empty state and a way to add an outside booking.",m_trips,"Fixes F2 · F6"],
+  [N,"Me","Profile and More in one tab.",m_me,"Fixes F7"],
+  [N,"Language","Pick any language; chat with the team can translate too.",m_lang,"Fixes F1"]]},
+ {id:"upcoming",part:"proposed",title:"Booked, before arrival",note:"Home turns into the trip as soon as it's booked: a countdown, a short checklist, and the team one tap away.",shots:[
+  [N,"Home, upcoming","Countdown, weather, and a checklist that starts with check-in.",u_home,"Fixes F2"],
+  [N,"Check in","Arrival time and room preferences, saved as you go.",u_checkin,"Fixes F2"],
+  [N,"Room ready","The key is in Wallet before you reach the lobby.",u_ready,"Fixes F2"]]},
+ {id:"stay",part:"proposed",title:"During the stay",note:"The biggest gap. The stay gets its own mode in the same app: Home becomes the stay, the first tab becomes 'Stay' with a live dot, and the key, chat, dining and room controls the App Store lists all sit one tap from Home.",shots:[
+  [N,"Stay home, full scroll","Key, six actions, today's plan, check-out, and what's around.",s_home,"Fixes F2"],
+  [N,"Room key","Wallet, share with a companion, works on shared doors.",s_key,"Fixes F2"],
+  [N,"Chat with the team","Requests turn into cards you can confirm and track.",s_chat,""],
+  [N,"In-room dining","Order to the room, allergies carried over.",s_dine,""],
+  [N,"Room","Temperature, light, TV, do not disturb.",s_room,""],
+  [N,"Explore nearby","Concierge picks you can book, and a little local culture.",s_explore,""],
+  [N,"Lock screen","A Live Activity keeps the key and next event a glance away.",s_live,""],
+  [N,"Check out","Folio, late check-out, luggage and a car.",s_out,""]]},
+ {id:"reserve",part:"proposed",title:"Booking during the stay",note:"Dining, a pool cabana, a spa slot or an experience, each in a few taps from the Stay tab, charged to the room, and collected into one plan with reminders. Venues, times and prices are samples.",shots:[
+  [N,"Reserve","Everything bookable at the hotel, with live availability.",r_hub,""],
+  [N,"Dinner","Party size, real time slots, seating and allergies.",r_dine,""],
+  [N,"Pool cabana","Pick a cabana on the map, then half or full day.",r_cabana,""],
+  [N,"Experience","What it is, how long, where to meet, cancellation.",r_exp,""],
+  [N,"Your plan","Every booking in one timeline, with reminders.",r_plan,""]]},
+ {id:"past",part:"proposed",title:"After the stay",note:"Asks for a rating while it's fresh, lets the guest thank someone by name, turns the stay into something to share, and makes the way back one tap.",shots:[
+  [N,"Home, after","Welcome home, and five leaves to rate.",p_home,"Fixes F6"],
+  [N,"Rate","Overall, four aspects, a shout-out and a note.",p_rate,"Fixes F6"],
+  [N,"Stay recap","A story-sized card with the brand on it.",p_recap,"Fixes F5"],
+  [N,"Past stay","Rating sent, folio, lost and found, and book again.",p_detail,"Fixes F6"]]},
+ {id:"oneapp",part:"proposed",title:"One app, not a website",note:"Stories are native and the tab bar stays everywhere.",shots:[
+  [N,"Our story, native","Same photography, readable type, the tab bar stays.",n_story,"Fixes F3 · F9"],
+  [N,"Explore","The More grid becomes one browsable tab.",n_explore,"Fixes F7"]]},
+ {id:"language",part:"ref",title:"Language support",note:"The mockups are in English. The same screens work in the guest's language: set from the phone on first open, changeable in Me, with optional translation in chat.",html:translateHTML},
+ {id:"system",part:"ref",title:"Design system",note:"Kept from today: the stone ground, the moss green, the blush box, the Mission script and the photography. Changed: tracked capitals only for titles, readable sentence-case text, and one tab bar that turns into 'Stay' during a stay.",html:systemHTML},
+ {id:"gaps",part:"ref",title:"What the recording doesn't show",note:"Flows designed here without a recording to check against.",html:gapsHTML}
+];
+
+function translateHTML(){
+ const R=[["App interface","Device language on first open, change any time in Me","Built into the app; 14 languages to start"],
+ ["Hotel content","Menus, spa, events, house rules, Field Guide","Translated ahead of time and reviewed per property; prices and allergens never machine-only"],
+ ["Chat with the team","Guest writes in any language, team reads their own","Live, both ways; 'See original' on every message; the team sees the guest's language"],
+ ["At the desk or pool","Conversation mode, phone between two people","Speech in, text out on each half of the screen"],
+ ["Signs and menus outside","Camera translation in Explore","On-device where possible"],
+ ["Feedback","Ratings and notes in any language","Translated for the team, original kept for the guest"],
+ ["Emails, folio, notifications","Sent in the guest's language","Templates per language; amounts and dates in local format"]];
+ const L=["English","Español","Português","Français","Deutsch","Italiano","Nederlands","Dansk","日本語","한국어","中文 (简体)","中文 (繁體)","العربية","עברית"];
+ return `<div class="tbl-wrap"><table class="rv"><thead><tr><th>Where</th><th>What the guest sees</th><th>How it works</th></tr></thead><tbody>${R.map(([a,b,c])=>`<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody></table></div>
+ <div class="ref-grid" style="margin-top:14px"><div class="rcard"><h3>Languages to start</h3><p>Picked for where 1 Hotels guests travel from, and for the cities with a hotel (Copenhagen, Mayfair, Melbourne, Toronto and more).</p><p style="margin-top:8px;color:var(--ink)">${L.join(" · ")}</p></div>
+ <div class="rcard"><h3>Safeguards</h3><ul><li><b>Original always one tap away</b>, for both guest and team.</li><li><b>Allergies and medical notes</b> are flagged and shown in both languages.</li><li><b>Prices, totals and legal text</b> are never changed by translation.</li><li><b>Handoff:</b> the team can ask for a speaker of the guest's language when one is on shift.</li></ul></div>
+ <div class="rcard"><h3>Why it matters</h3><p>The App Store lists the app in <b>English only</b>. 1 Hotels runs sanctuaries in Copenhagen, London, Melbourne and Toronto, and welcomes guests from everywhere. Chat, dining and check-in are where a language gap turns into a missed request. The mockups here are in English; every screen is built to switch.</p></div></div>`;
+}
+function systemHTML(){
+ const sw=(c,n)=>`<span><i style="background:${c}"></i>${n}<br>${c}</span>`;
+ return `<div class="ref-grid"><div class="rcard"><h3>Colors, kept</h3><p>Sampled from the recording, with one lighter ground for contrast.</p><div class="sw">${sw("#DCD8D7","Today's ground")}${sw("#E6E2DE","Proposed ground")}${sw("#495E4D","Moss, actions")}${sw("#30362C","Forest, team view")}${sw("#D7CECF","Blush, soft boxes")}${sw("#FBFAF8","Cards")}</div></div>
+ <div class="rcard"><h3>Type</h3><ul><li><b>Titles:</b> uppercase, wide tracking, as today. Only titles and labels.</li><li><b>Text:</b> sentence case, 15 to 17px, so menus, chat and folios are easy to read.</li><li><b>Script:</b> the Mission logo stays as the membership signature.</li><li>Jost stands in for the brand typeface in these mockups.</li></ul></div>
+ <div class="rcard"><h3>One app in four states</h3><ul><li><b>Guest:</b> Home is discovery; Me invites to join.</li><li><b>Member:</b> Home is booking and the last stay.</li><li><b>Booked:</b> Home is the trip and its checklist.</li><li><b>Staying:</b> the first tab is 'Stay', with a live dot, the property's photo and the key.</li><li><b>After:</b> Home asks for a rating, then goes back to booking.</li></ul></div>
+ <div class="rcard"><h3>Components</h3><ul><li><b>Tab bar:</b> today's moss block for the active tab, kept.</li><li><b>Buttons:</b> square-cornered, like today's tiles; moss filled for the one main action.</li><li><b>Photography:</b> full-bleed at the top of every state, from the property you're visiting.</li><li><b>Leaves</b> replace stars for ratings, from the brand's nature language.</li></ul></div></div>`;
+}
+function reviewHTML(){
+ const R=[["F1","hi","English only","The App Store lists English only. 'Language' sits in the More menu and appears late. Chat, menus and check-in can't be read by many international guests.","App in the device language with a picker in Me, and optional translation in chat.","language"],
+ ["F2","hi","The stay is hidden","Check-in and the key are two 'CLICK HERE' links in a pink box under My Stays, shown even with nothing booked. Nothing changes when you arrive.","Home becomes the trip, then the stay: key, chat, dining, bookings, today's plan.","stay"],
+ ["F3","hi","Pages open as a website","About Us loads 1hotels.com in a web view: spinner, dark green loading screen, a second menu, a 'CLOSE' bar, and the Mission badge over the title.","Native stories; web only for the shop.","oneapp"],
+ ["F4","md","Booking is a dropdown","The Book tab is one 'Select Hotel' dropdown on a blank page. Home has no way to book.","One search with hotel, dates and guests, on Home and in Book.","member"],
+ ["F5","md","Nothing for new guests","Home is twelve city names over one photo. No hotel pages, rooms, reasons to join, or sharing.","Discovery Home, hotel pages, rich share links, Join Mission.","guest"],
+ ["F6","md","Past stays end at 'Checked out'","No folio, rating, thanks or rebook.","Rate in a minute, recap to share, folio, book again.","past"],
+ ["F7","md","Two menus","More is a full-screen grid that repeats Home and hides Profile, Wellness and Gather.","One 'Me' tab and one 'Explore' tab.","oneapp"],
+ ["F8","md","Grey boxes while loading","My Stays, Book, Profile and About show grey placeholders for one to three seconds.","Cache what's known; skeletons shaped like the real layout.","oneapp"],
+ ["F9","lo","Small tracked capitals","Body text is often 10 to 11px uppercase with wide spacing on #DCD8D7.","Capitals for titles; sentence case for reading.","system"],
+ ["F10","lo","Greeting pops in","'Welcome home' swaps to 'Welcome, Santiago' and the list reflows.","Greeting from the cached profile.","member"],
+ ["F11","md","Accessibility not declared","The App Store lists no accessibility features. Reviews mention slow loads, login loops and repeated ID scans at check-in.","VoiceOver and Dynamic Type pass, then declare; ID verified once.","system"]];
+ return `<div class="tbl-wrap"><table class="rv"><thead><tr><th>#</th><th>Severity</th><th>Finding</th><th>Fix</th><th>See</th></tr></thead><tbody>${R.map(([id,s,t,d,f,l])=>`<tr><td class="fid">${id}</td><td><span class="k ${s}" style="margin:0">${s==="hi"?"High":s==="md"?"Medium":"Low"}</span></td><td><b>${t}</b>${d}</td><td>${f}</td><td><a href="#${l}">See ›</a></td></tr>`).join("")}</tbody></table></div>`;
+}
+function gapsHTML(){
+ return `<div class="ref-grid"><div class="rcard"><h3>Check-in, ID and key</h3><p>Listed on the App Store (ID by Vyyer since 2.22) but not recorded. Record an arrival to check how many steps there are today and when the key arrives.</p></div><div class="rcard"><h3>Chat and in-room dining</h3><p>The Chat tab exists but wasn't opened. Check who answers, how fast, and whether orders can be placed in chat today.</p></div><div class="rcard"><h3>Sign-in and booking engine</h3><p>The recording starts signed in. Recent reviews mention being sent back to the login screen; record a fresh sign-in and a booking.</p></div><div class="rcard"><h3>Room and TV controls</h3><p>Listed as a feature, likely per property. The Room screen assumes temperature, light scenes and TV; trim it to what each hotel supports.</p></div></div>`;
+}
+
+const stag=k=>k===B?'<span class="tag built">Today</span>':k===K?'<span class="tag keep">Today · keep</span>':'<span class="tag new">Proposed</span>';
+let n=0;
+let lastPart="";
+document.getElementById("flows").innerHTML=FLOWS.map((f,fi)=>{
+ const pb=f.part!==lastPart?(lastPart=f.part,`<div class="part" id="part-${f.part}"><span>${PARTS[f.part][0]}</span><h2>${PARTS[f.part][1]}</h2><p>${PARTS[f.part][2]}</p></div>`):"";
+ return pb+(()=>{
+ if(f.html) return `<section class="flow" id="${f.id}"><div class="flow-head"><div><span class="eyebrow">${f.part==="today"?"Ranked findings":"Reference"}</span><h2>${f.title}</h2></div><p>${f.note}</p></div><div class="panel">${f.html()}</div></section>`;
+ n+=f.shots.length;const nb=f.shots.filter(s=>s[0]!==N).length;
+ return `<section class="flow" id="${f.id}"><div class="flow-head"><div><span class="eyebrow">${f.part==="today"?`${nb} screens from the recording`:`${f.shots.length} proposed screens`}</span><h2>${f.title}</h2></div><p>${f.note}</p></div><div class="shots">${f.shots.map((s,i)=>`<figure class="shot" id="s-${fi+1}-${i+1}">${s[3]()}<figcaption class="cap"><span class="n">${fi+1}.${i+1}</span>${stag(s[0])}<b>${s[1]}</b><p>${s[2]}${s[4]?`<span class="fx">${s[4]}</span>`:""}</p></figcaption></figure>`).join("")}</div></section>`})()}).join("");
+document.getElementById("chg").innerHTML=[
+ ["hi","Make the stay its own mode","Home becomes the stay: key, chat, dining, room and today's plan.","stay"],
+ ["hi","Book dining, cabanas and experiences","A few taps from the Stay tab, charged to the room, collected in one plan.","reserve"],
+ ["hi","Keep guests inside the app","Native stories instead of the website in a web view.","oneapp"],
+ ["hi","Work in the guest's language","Set from the phone, changeable in Me, optional translation in chat.","language"],
+ ["md","Give new guests something to share","Discovery, hotel pages and rich links, before any sign-in.","guest"],
+ ["md","Book like a booking app","Hotel, dates and guests on one screen; member rate first.","member"],
+ ["md","Turn the trip on when it's booked","Countdown, check-in checklist, key in Wallet on arrival.","upcoming"],
+ ["md","Close every stay well","Rating, thanks by name, a recap to share, book again.","past"],
+ ["lo","Readable type, same brand","Tracked capitals for titles; sentence case for text.","system"]
+].map(([k,b,t,id])=>`<a href="#${id}"><span class="k ${k}">${k==="hi"?"High":k==="md"?"Medium":"Low"}</span><b>${b}</b>${t}</a>`).join("");
+document.getElementById("legend").innerHTML=[
+ ['<span class="tag built">Today</span>',"How it works now","A frame from the recording."],
+ ['<span class="tag keep">Today · keep</span>',"Already right","Don't change it."],
+ ['<span class="tag new">Proposed</span>',"Suggested redesign","In the app's own colors and photography."],
+ ['<span class="ann err" data-n="F1" style="position:static;box-shadow:none">problem</span>',"Problem on today's screen","Numbers match the review table."],
+ ['<span class="ann fix" data-n="F1" style="position:static;box-shadow:none">fix</span>',"What the proposal changes","Same number as the problem it fixes."]
+].map(([d,b,s])=>`<div class="lg"><span>${d}</span><span><b>${b}</b>${s}</span></div>`).join("");
+let jp="";document.getElementById("jump").innerHTML=FLOWS.map((f,fi)=>{const l=f.part!==jp?(jp=f.part,`<b class="jl">${PARTS[f.part][1]}</b>`):"";return l+`<a href="#${f.id}"><i>${fi+1}</i>${f.title}</a>`}).join("");
+{const tN=FLOWS.filter(f=>f.part==="today"&&f.shots).reduce((a,f)=>a+f.shots.length,0),pN=FLOWS.filter(f=>f.part==="proposed").reduce((a,f)=>a+f.shots.length,0);document.querySelector(".lede").insertAdjacentHTML("beforeend",` <b>${tN} screens from today and ${pN} proposed, across ${FLOWS.filter(f=>f.part==="proposed").length} flows.</b>`)}
+const pgb=document.querySelector(".pg-bar");const setPgh=()=>document.documentElement.style.setProperty("--pgh",pgb.offsetHeight+"px");setPgh();addEventListener("resize",setPgh);
+const aseg=document.getElementById("annSeg");let annMode="all";
+try{const a=localStorage.getItem("onehotels-ann");if(a)annMode=a}catch(e){}
+function applyAnn(){document.documentElement.setAttribute("data-ann",annMode);aseg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.a===annMode)))}
+applyAnn();aseg.addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;annMode=b.dataset.a;applyAnn();try{localStorage.setItem("onehotels-ann",annMode)}catch(e){}});
+}
+</script>
+</body>
+</html>
