@@ -1,3 +1,15 @@
+.web-preview { position:relative; aspect-ratio:1.28; margin:32px 0; }
+.web-preview img { position:absolute; width:97%; border-radius:8px; box-shadow:0 14px 36px #39241238; transform:rotate(-4deg) }
+.web-preview img + img { width:51%; bottom:0; right:0; transform:rotate(5deg) }
+.case.cityscout .screen-rail { width:100%; aspect-ratio:1280/850 }
+@media(min-width:761px) {
+  .cityscout .tour-layout { grid-template-columns:35% 60% }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .web-preview img { animation:enter-screen .6s both; transition:translate .3s }
+  .web-preview img + img { animation-delay:.12s }
+  .web-preview img:hover { translate:0 -10px }
+}
 .case [hidden] { display:none!important }
 .case :is(h1,h2,p,dd) { margin:0 }
 .case { overflow-wrap:anywhere }

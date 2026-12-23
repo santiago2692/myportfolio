@@ -46,7 +46,7 @@
     'milo': '/apps/milo/', 'cards-of-chaos': '/apps/cards-of-chaos/', 'pace-chase': '/apps/pacechase/',
     'pacechase': '/apps/pacechase/', 'hackers-golf': '/apps/hackers-golf/', 'beagle-bounce': '/apps/beagle-bounce/',
     'statements-transactions-payments': '/work/billing/', 'purchase-controls': '/work/purchase-controls/',
-    'cityscout': 'https://tigermindlabs.com/cityscout/'
+    'cityscout': '/apps/cityscout/'
   };
   var legacy = location.hash.match(/^#project\/([\w-]+)/);
   if (legacy) { location.replace(LEGACY[legacy[1]] || '/#work'); return; }
