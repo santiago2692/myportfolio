@@ -1,0 +1,56 @@
+body { margin:0; background:#f6f5f2 }
+a { color:inherit; text-decoration:none }
+.billing { --scene:#bddcf7 }
+.purchase-controls { --scene:#b6e3d4 }
+.login { --scene:#d4cefa }
+.fillup { --scene:#ffcbb8 }
+.study h1 { font-size:56px }
+.study .intro-grid { padding-block:42px }
+.study .intro-copy { padding-block:28px }
+.evidence { display:grid; position:relative; padding-bottom:38px }
+.evidence img { display:block; width:100%; aspect-ratio:1.44; object-fit:cover; object-position:top; border-radius:8px; box-shadow:0 14px 32px #18182125; transform:rotate(3deg) }
+.fillup .evidence img { aspect-ratio:1800/814 }
+.login .evidence { overflow:hidden; border-radius:8px }
+.login .evidence img { object-position:top right; width:210%; max-width:none; margin-left:-110%; aspect-ratio:2.35; transform:none }
+.evidence strong { position:absolute; left:-4%; bottom:0; display:flex; align-items:center; gap:20px; max-width:92%; padding:20px 24px; background:#181819; color:white; border-radius:8px; font:600 28px/1.2 var(--font-display) }
+.evidence span { color:var(--scene) }
+.login .evidence strong { left:0 }
+.study .story p.spv-label + p { margin-top:10px }
+.study .story p + .spv-label { margin-top:28px }
+.study:not(.fillup) .screen-rail { width:100%; aspect-ratio:1.42 }
+.study .screen-rail a { display:flex; align-items:center; justify-content:center }
+.study .screen-rail img { width:auto; height:auto; max-width:100%; max-height:100%; border-radius:6px }
+.study .captions { min-height:6.5em }
+#impact { scroll-margin-top:76px; padding-block:76px }
+.study #impact .story { padding:0 0 44px }
+.change { display:grid; gap:24px; grid-template-columns:1fr 1.5fr auto 1.5fr; padding:28px 0; border-top:1px solid #ccc; font-size:18px; line-height:1.5 }
+.change h3 { margin:0; font-size:18px }
+.change p:first-of-type { color:#595852 }
+.change span { font-size:24px; color:var(--accent) }
+.change p:last-child { font-weight:550 }
+@media(min-width:761px) {
+  .study:not(.fillup) .tour-layout { grid-template-columns:38% 57% }
+}
+@media(max-width:1050px) {
+  .study h1 { font-size:44px }
+  .study h2 { font-size:36px }
+  .evidence strong { padding:16px; font-size:22px }
+}
+@media(max-width:760px) {
+  .study h1 { font-size:38px }
+  .study h2 { font-size:30px }
+  .study .intro-copy { padding:0 }
+  .study .intro-grid { gap:36px; padding-block:32px }
+  .evidence { margin-inline:4%; padding-bottom:52px }
+  .evidence strong { font-size:19px }
+  .study:not(.fillup) .screen-rail { aspect-ratio:1.15 }
+  .change { grid-template-columns:1fr; gap:10px; font-size:16px }
+  .change span { transform:rotate(90deg); width:24px; line-height:1 }
+  #impact { padding-block:48px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .evidence img,.evidence strong { animation:enter-screen .55s both }
+  .evidence strong { animation-delay:.14s }
+  .evidence span { transition:translate .2s }
+  .evidence:hover span { translate:0 4px }
+}
