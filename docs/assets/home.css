@@ -7,7 +7,7 @@
 .home-links,.picker { display:flex; flex-wrap:wrap; gap:10px }
 .home-links { margin-top:30px }
 .home-links .spv-btn { font-size:15px; padding-inline:16px; border-color:#1116 }
-.showcase { position:relative; padding-bottom:60px }
+.showcase { position:relative }
 .showcase [hidden] { display:none }
 .preview { display:block; text-decoration:none }
 .pair { position:relative; aspect-ratio:1.16; overflow:hidden; border-bottom:1px solid #1114 }
@@ -15,8 +15,16 @@
 .pair span + span { top:20%; left:48%; transform:rotate(8deg) }
 .pair img { position:absolute; width:129%; max-width:none; top:-30%; left:-14.5% }
 .beagle-bounce .pair img { top:-32% }
-.preview strong { position:absolute; bottom:14px; left:0; font:600 20px var(--font-display) }
-.picker { position:absolute; bottom:0; right:0; gap:6px }
+.hackers-golf .pair img { top:-26%; width:123%; left:-11.5% }
+.pacechase .pair span { border:4px solid #222 }
+.pacechase .pair img,.cityscout .pair img { inset:0; width:100% }
+.cityscout .pair span { width:90%; aspect-ratio:1280/850; left:4%; top:11%; border-radius:6px; transform:rotate(-4deg) }
+.cityscout .pair span + span { width:54%; left:41%; top:48%; transform:rotate(5deg) }
+.preview strong { display:block; padding-right:48px; font:600 20px/54px var(--font-display) }
+.rotation { position:absolute; right:0; top:calc(100% - 104px); height:54px; width:44px; background:none; color:inherit; border:none; cursor:pointer; display:grid; place-items:center }
+.rotation::before { content:""; width:6px; height:16px; border-inline:4px solid; box-sizing:content-box }
+.rotation.paused::before { width:0; height:0; border:9px solid transparent; border-right:none; border-left:14px solid currentColor }
+.picker { height:50px; align-items:center; justify-content:space-between; max-width:390px; gap:0 }
 .picker button { padding:3px; border:2px solid transparent; border-radius:14px; background:none; cursor:pointer }
 .picker button[aria-pressed=true] { border-color:currentColor }
 .picker img { display:block; border-radius:10px }
@@ -64,7 +72,7 @@
 @media(max-width:780px) {
   .home-intro { grid-template-columns:100%; gap:26px; padding-block:36px 24px }
   .pitch h1 { font-size:40px; margin:16px 0 }
-  .showcase { width:min(100%,420px); margin:auto; padding-bottom:54px }
+  .showcase { width:min(100%,420px); margin:auto }
   .home-links { margin-top:20px; gap:8px }
   .home-links .spv-btn { padding-inline:10px; gap:5px; font-size:13px }
   .preview strong { font-size:16px }

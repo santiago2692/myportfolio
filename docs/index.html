@@ -118,8 +118,8 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 
 @media (prefers-reduced-motion:reduce){.spv-live{animation:none}.spv-card:hover .spv-wave,.ab-line:hover .spv-wave{animation:none}.ab-word,.ab-dot{transition:none}.spv-app:hover .spv-app__icon{transform:none}}
 </style>
-<link rel="stylesheet" href="/assets/home.css">
-<script src="/assets/home.js" defer></script>
+<link rel="stylesheet" href="/assets/home.css?v=6apps">
+<script src="/assets/home.js?v=6apps" defer></script>
 </head>
 <body>
 <div class="spv" style="font-family:Inter,system-ui,sans-serif;color:#111110;background:#f6f5f2">
@@ -155,21 +155,34 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 </div>
 </div>
 <div class="showcase" role="group" aria-label="Featured apps">
-<div aria-live="polite">
+<button type="button" class="rotation" aria-label="Pause rotation" hidden></button>
+<div class="slides" aria-live="off">
 <a class="preview milo" href="/apps/milo/">
 <div class="pair" aria-hidden="true"><span><img src="/images/apps/milo-3.webp" alt=""></span><span><img src="/images/apps/milo-4.webp" alt=""></span></div>
 <strong>Milo <span aria-hidden="true">→</span></strong></a>
 <a class="preview cards-of-chaos" href="/apps/cards-of-chaos/" hidden>
 <div class="pair" aria-hidden="true"><span><img src="/images/apps/cards-of-chaos-4.webp" alt=""></span><span><img src="/images/apps/cards-of-chaos-3.webp" alt=""></span></div>
 <strong>Cards of Chaos <span aria-hidden="true">→</span></strong></a>
+<a class="preview pacechase" href="/apps/pacechase/" hidden>
+<div class="pair" aria-hidden="true"><span><img src="/images/apps/pacechase-2.webp" alt=""></span><span><img src="/images/apps/pacechase-3.webp" alt=""></span></div>
+<strong>PaceChase <span aria-hidden="true">→</span></strong></a>
 <a class="preview beagle-bounce" href="/apps/beagle-bounce/" hidden>
 <div class="pair" aria-hidden="true"><span><img src="/images/apps/beagle-bounce-5.webp" alt=""></span><span><img src="/images/apps/beagle-bounce-1.webp" alt=""></span></div>
 <strong>Beagle Bounce <span aria-hidden="true">→</span></strong></a>
+<a class="preview hackers-golf" href="/apps/hackers-golf/" hidden>
+<div class="pair" aria-hidden="true"><span><img src="/images/apps/hackers-golf-5.webp" alt=""></span><span><img src="/images/apps/hackers-golf-6.webp" alt=""></span></div>
+<strong>Hackers Golf <span aria-hidden="true">→</span></strong></a>
+<a class="preview cityscout" href="/apps/cityscout/" hidden>
+<div class="pair" aria-hidden="true"><span><img src="/images/apps/explore.jpg" alt=""></span><span><img src="/images/apps/detail.jpg" alt=""></span></div>
+<strong>CityScout <span aria-hidden="true">→</span></strong></a>
 </div>
 <div class="picker" hidden>
 <button type="button" title="Preview Milo" aria-label="Preview Milo" aria-pressed="true"><img src="/images/icons/milo.webp" alt="" width="40" height="40"></button>
 <button type="button" title="Preview Cards of Chaos" aria-label="Preview Cards of Chaos" aria-pressed="false"><img src="/images/icons/cards-of-chaos.webp" alt="" width="40" height="40"></button>
+<button type="button" title="Preview PaceChase" aria-label="Preview PaceChase" aria-pressed="false"><img src="/images/icons/pacechase.webp" alt="" width="40" height="40"></button>
 <button type="button" title="Preview Beagle Bounce" aria-label="Preview Beagle Bounce" aria-pressed="false"><img src="/images/icons/beagle-bounce.webp" alt="" width="40" height="40"></button>
+<button type="button" title="Preview Hackers Golf" aria-label="Preview Hackers Golf" aria-pressed="false"><img src="/images/icons/hackers-golf.webp" alt="" width="40" height="40"></button>
+<button type="button" title="Preview CityScout" aria-label="Preview CityScout" aria-pressed="false"><img src="/images/icons/cityscout.png" alt="" width="40" height="40"></button>
 </div>
 </div>
 </div>
