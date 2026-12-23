@@ -2,6 +2,37 @@
 (function () {
   'use strict';
 
+  const screens = Array.from(document.querySelectorAll('.screen-rail a'));
+  if (screens.length && window.HTMLDialogElement) {
+    const viewer = document.createElement('dialog');
+    viewer.className = 'screen-viewer';
+    viewer.setAttribute('aria-label', 'Product screenshots');
+    viewer.innerHTML = '<img alt=""><footer><button aria-label="Previous screen">←</button><span aria-live="polite"></span><button aria-label="Next screen">→</button><button>Close</button></footer>';
+    document.body.append(viewer);
+    const [prev, next, close] = viewer.querySelectorAll('button');
+    const image = viewer.querySelector('img');
+    let current = 0;
+    function show(index) {
+      current = (index + screens.length) % screens.length;
+      image.src = screens[current].href;
+      image.alt = screens[current].querySelector('img').alt;
+      viewer.querySelector('span').textContent = (current + 1) + ' / ' + screens.length;
+    }
+    screens.forEach((link, index) => link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      show(index);
+      viewer.showModal();
+    }));
+    prev.onclick = () => show(current - 1);
+    next.onclick = () => show(current + 1);
+    close.onclick = () => viewer.close();
+    viewer.onkeydown = event => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    };
+  }
+
   /*
    * Contact form endpoint.
    * Uses FormSubmit (https://formsubmit.co), which forwards submissions by email and needs no account.
