@@ -9,7 +9,10 @@
 .home-links .spv-btn { font-size:15px; padding-inline:16px; border-color:#1116 }
 .showcase { position:relative }
 .showcase [hidden] { display:none }
-.preview { display:block; text-decoration:none }
+.slides { display:grid; grid-template-columns:minmax(0,1fr); touch-action:pan-y pinch-zoom }
+.preview { grid-area:1/1; display:block; text-decoration:none }
+.preview[inert] { opacity:0; visibility:hidden; pointer-events:none }
+.showcase .rotation { z-index:1 }
 .pair { position:relative; aspect-ratio:1.16; overflow:hidden; border-bottom:1px solid #1114 }
 .pair span { position:absolute; width:47%; aspect-ratio:.48; top:9%; left:7%; overflow:hidden; border-radius:15% / 7%; transform:rotate(-8deg); box-shadow:0 14px 32px #12121238 }
 .pair span + span { top:20%; left:48%; transform:rotate(8deg) }
@@ -48,12 +51,15 @@
 #building .spv-app { border-radius:8px; background:none; border:0; padding-bottom:0!important }
 #building .product-art { border-radius:8px }
 @media(prefers-reduced-motion:no-preference) {
-  #top { transition:background-color .35s }
-  @keyframes lift { from { opacity:0; translate:0 24px } }
-  .pair span { animation:lift .5s both }
-  .pair span + span { animation-delay:.08s }
+  #top { transition:background-color .65s ease-in-out }
+  .preview { transition:opacity .5s ease, visibility .5s }
+  .preview:not([inert]) .pair { animation:glide-in .6s var(--ease-out) }
+  @keyframes glide-in { from { translate:var(--offset,0) 0 } }
+  .picker button { transition:border-color .3s }
   .pair span,.study-art img,.picker img,.work-link h3 span { transition:translate .32s }
-  .preview:hover .pair span,.work-link:hover img { translate:0 -9px }
+  @media (hover:hover) {
+    .preview:hover .pair span,.work-link:hover img { translate:0 -9px }
+  }
   .picker button:hover img { translate:0 -2px }
   .work-link:hover h3 span { translate:5px 0 }
 }
