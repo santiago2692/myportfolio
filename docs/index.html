@@ -118,6 +118,8 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 
 @media (prefers-reduced-motion:reduce){.spv-live{animation:none}.spv-card:hover .spv-wave,.ab-line:hover .spv-wave{animation:none}.ab-word,.ab-dot{transition:none}.spv-app:hover .spv-app__icon{transform:none}}
 </style>
+<link rel="stylesheet" href="/assets/home.css">
+<script src="/assets/home.js" defer></script>
 </head>
 <body>
 <div class="spv" style="font-family:Inter,system-ui,sans-serif;color:#111110;background:#f6f5f2">
@@ -139,74 +141,84 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 </nav>
 </header>
 
-<section id="top" class="spv-container" style="padding-top:clamp(64px,9vw,128px);padding-bottom:72px">
-<p class="spv-label spv-rise" style="--i:0;margin:0 0 28px">Senior Director, Product &amp; Design · WEX</p>
-<h1 class="spv-rise" style="--i:1;font-family:'Inter Tight',Inter,sans-serif;font-weight:600;font-size:clamp(44px,6.4vw,88px);line-height:1.08;letter-spacing:-.035em;margin:0;max-width:1050px">I lead product and design teams — and I <span class="spv-mark" style="--delay:900ms">still ship my own apps.</span></h1>
-<p class="spv-rise" style="--i:2;font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:#3f3d39;max-width:680px;margin:32px 0 0">10+ years across fintech, payments and mobility. Today I set North American product and design strategy at WEX for products used by 500K+ customers every month.</p>
-<div class="spv-rise" style="--i:3;display:flex;gap:12px;flex-wrap:wrap;margin-top:40px">
-<a class="spv-btn spv-btn--primary" href="#work">See the case studies <span class="spv-arrow" aria-hidden="true">→</span></a>
+<main>
+<section id="top" class="milo">
+<div class="spv-container home-intro">
+<div class="pitch spv-rise">
+<p class="spv-label">Senior Director, Product &amp; Design · WEX</p>
+<h1>I lead product and design teams.<br>I build apps, too.</h1>
+<p>I set product and design strategy for WEX in North America. At Tiger Mind Labs, I take ideas from the first sketch to the app store.</p>
+<div class="home-links">
+<a class="spv-btn spv-btn--primary" href="#work">Case studies <span class="spv-arrow" aria-hidden="true">→</span></a>
 <a class="spv-btn spv-btn--secondary" href="/resume/santiago-pirez-velasco.pdf">Resume (PDF) <span class="spv-arrow spv-arrow--down" aria-hidden="true">↓</span></a>
 <a class="spv-btn spv-btn--secondary" href="https://www.linkedin.com/in/santiago-pirez-22980b7a/">LinkedIn</a>
 </div>
-
-<div class="spv-rise hero-stats" style="--i:4;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin-top:88px;border-top:1px solid #d9d6cf">
-<div style="padding:28px 24px 0 0"><div class="spv-stat__value"><span class="spv-count" style="--to:500;--delay:500ms" aria-hidden="true"></span>K+<span class="spv-sr">500K+</span></div><div class="spv-stat__label">monthly customers in scope</div></div>
+</div>
+<div class="showcase" role="group" aria-label="Featured apps">
+<div aria-live="polite">
+<a class="preview milo" href="/apps/milo/">
+<div class="pair" aria-hidden="true"><span><img src="/images/apps/milo-3.webp" alt=""></span><span><img src="/images/apps/milo-4.webp" alt=""></span></div>
+<strong>Milo <span aria-hidden="true">→</span></strong></a>
+<a class="preview cards-of-chaos" href="/apps/cards-of-chaos/" hidden>
+<div class="pair" aria-hidden="true"><span><img src="/images/apps/cards-of-chaos-4.webp" alt=""></span><span><img src="/images/apps/cards-of-chaos-3.webp" alt=""></span></div>
+<strong>Cards of Chaos <span aria-hidden="true">→</span></strong></a>
+<a class="preview beagle-bounce" href="/apps/beagle-bounce/" hidden>
+<div class="pair" aria-hidden="true"><span><img src="/images/apps/beagle-bounce-5.webp" alt=""></span><span><img src="/images/apps/beagle-bounce-1.webp" alt=""></span></div>
+<strong>Beagle Bounce <span aria-hidden="true">→</span></strong></a>
+</div>
+<div class="picker" hidden>
+<button type="button" title="Preview Milo" aria-label="Preview Milo" aria-pressed="true"><img src="/images/icons/milo.webp" alt="" width="40" height="40"></button>
+<button type="button" title="Preview Cards of Chaos" aria-label="Preview Cards of Chaos" aria-pressed="false"><img src="/images/icons/cards-of-chaos.webp" alt="" width="40" height="40"></button>
+<button type="button" title="Preview Beagle Bounce" aria-label="Preview Beagle Bounce" aria-pressed="false"><img src="/images/icons/beagle-bounce.webp" alt="" width="40" height="40"></button>
+</div>
+</div>
+</div>
+</section>
+<div class="spv-container">
+<div class="spv-rise hero-stats" style="--i:2">
+<div style="padding:28px 24px 0 0"><div class="spv-stat__value"><span class="spv-count" style="--to:500;--delay:500ms" aria-hidden="true"></span>K+<span class="spv-sr">500K+</span></div><div class="spv-stat__label">monthly WEX customers</div></div>
 <div style="padding:28px 24px 0 0"><div class="spv-stat__value"><span class="spv-count" style="--to:15;--delay:580ms" aria-hidden="true"></span>+<span class="spv-sr">15+</span></div><div class="spv-stat__label">people across product, design &amp; research</div></div>
 <div style="padding:28px 24px 0 0"><div class="spv-stat__value"><span class="spv-count" style="--to:10;--delay:660ms" aria-hidden="true"></span>+<span class="spv-sr">10+</span></div><div class="spv-stat__label">years across fintech, payments &amp; mobility</div></div>
-<div style="padding:28px 24px 0 0"><div class="spv-stat__value"><span class="spv-count" style="--to:6;--delay:740ms" aria-hidden="true"></span>+<span class="spv-sr">6+</span></div><div class="spv-stat__label">apps shipped on the side</div></div>
+<div style="padding:28px 24px 0 0"><div class="spv-stat__value"><span class="spv-count" style="--to:6;--delay:740ms" aria-hidden="true"></span>+<span class="spv-sr">6+</span></div><div class="spv-stat__label">apps shipped at Tiger Mind Labs</div></div>
+</div>
+</div>
+<section id="work" class="spv-container">
+<div class="spv-section-head spv-reveal">
+<div><p class="spv-label">Selected work at WEX</p><h2>Leadership case studies</h2></div>
+</div>
+<div class="work-grid">
+<a class="work-link spv-reveal billing" href="/work/billing/">
+<div class="study-art"><img src="/images/wex/billing.webp" alt="" loading="lazy"></div>
+<p class="spv-label">01 · Billing & payments</p>
+<h3>20% fewer service calls<span aria-hidden="true">→</span></h3>
+<p>Customers can check what they owe, see fees and pay from the same statement.</p>
+</a>
+<a class="work-link spv-reveal purchase-controls" href="/work/purchase-controls/">
+<div class="study-art"><img src="/images/wex/purchase-controls.webp" alt="" loading="lazy"></div>
+<p class="spv-label">02 · Purchase controls</p>
+<h3>35% higher task completion in testing<span aria-hidden="true">→</span></h3>
+<p>We tested a one-step setup to help fleet managers set spending limits with less guesswork.</p>
+</a>
+<a class="work-link spv-reveal login" href="/work/login/">
+<div class="study-art"><img src="/images/wex/login-menu.webp" alt="" loading="lazy"></div>
+<p class="spv-label">03 · Account access</p>
+<h3>A clearer switch to email sign-in<span aria-hidden="true">→</span></h3>
+<p>We aligned sign-in instructions and support around the steps where customers got stuck.</p>
+</a>
+<a class="work-link spv-reveal fillup" href="/work/fillup/">
+<div class="study-art"><img src="/images/wex/fillup-hero.webp" alt="" loading="lazy"></div>
+<p class="spv-label">04 · FillUp by WEX</p>
+<h3>One app for drivers on iOS and Android<span aria-hidden="true">→</span></h3>
+<p>Drivers can find stations, pay at the pump and keep digital receipts in one place.</p>
+</a>
 </div>
 </section>
 
-<section id="work" style="padding:96px 0;border-top:1px solid #e5e2dc">
+<section id="building" data-theme="dark">
 <div class="spv-container">
 <div class="spv-section-head spv-reveal">
-<div><p class="spv-label" style="margin:0 0 16px">Selected work at WEX</p><h2 class="spv-h2">Leadership case studies</h2></div>
-<p style="color:#5e5b55;max-width:440px;margin:0;font-size:16px;line-height:1.55">Billing, spending controls, sign-in and mobile: the everyday moments that keep fleet businesses running.</p>
-</div>
-
-<a href="/work/billing/" class="spv-card spv-reveal spv-feature" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:40px">
-<div style="display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:8px">
-<div>
-<p class="spv-label" style="margin:0 0 20px">01 · Billing, statements &amp; payments</p>
-<h3 style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:clamp(26px,2.6vw,34px);line-height:1.12;letter-spacing:-.02em;margin:0">Making business billing easier to understand and manage</h3>
-<p style="color:#3f3d39;font-size:16px;line-height:1.6;margin:20px 0 0">A more connected billing experience that brings statements, transactions, fees and payments together, helping business customers understand their account and take action.</p>
-</div>
-<span class="spv-card__cta">Read case study <span class="spv-arrow" aria-hidden="true">→</span></span>
-</div>
-<div class="spv-media" style="min-height:400px;padding:0;background:#eceae5"><img src="/images/wex/billing.webp" alt="WEX Billing &amp; Payments credit overview with balance, statement summary and transactions" style="object-position:top left"></div>
-</a>
-
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:24px">
-<a href="/work/purchase-controls/" class="spv-card spv-reveal">
-<div class="spv-media" style="min-height:220px;padding:0;background:#eceae5"><img src="/images/wex/purchase-controls.webp" alt="WEX Purchase controls list" style="object-position:top left"></div>
-<p class="spv-label" style="margin:0">02 · Purchase controls</p>
-<h3 style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:23px;line-height:1.2;letter-spacing:-.015em;margin:0">Helping businesses set spending controls with confidence</h3>
-<p style="color:#3f3d39;font-size:15px;line-height:1.6;margin:0;flex-grow:1">A simpler purchase-control experience that helps fleet managers set card limits and alerts while keeping employees moving.</p>
-<span class="spv-card__cta">Read case study <span class="spv-arrow" aria-hidden="true">→</span></span>
-</a>
-<a href="/work/login/" class="spv-card spv-reveal">
-<div class="spv-media" style="min-height:220px;padding:0;background:#eceae5"><img src="/images/wex/login.webp" alt="WEX account menu" style="object-position:top right"></div>
-<p class="spv-label" style="margin:0">03 · Login experience</p>
-<h3 style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:23px;line-height:1.2;letter-spacing:-.015em;margin:0">Making a complex login transition clearer for customers</h3>
-<p style="color:#3f3d39;font-size:15px;line-height:1.6;margin:0;flex-grow:1">An end-to-end login experience that brings customer needs, communications, product decisions and technical teams together.</p>
-<span class="spv-card__cta">Read case study <span class="spv-arrow" aria-hidden="true">→</span></span>
-</a>
-<a href="/work/fillup/" class="spv-card spv-reveal">
-<div class="spv-media" style="min-height:220px;padding:0;background:#eceae5"><img src="/images/wex/fillup-hero.webp" alt="FillUp by WEX app on a phone beside a delivery van" style="object-position:center"></div>
-<p class="spv-label" style="margin:0">04 · FillUp by WEX</p>
-<h3 style="font-family:'Inter Tight',sans-serif;font-weight:600;font-size:23px;line-height:1.2;letter-spacing:-.015em;margin:0">One app to keep drivers and businesses moving</h3>
-<p style="color:#3f3d39;font-size:15px;line-height:1.6;margin:0;flex-grow:1">A mobile app for both drivers and managers: support on the road, and the actions that keep a business moving.</p>
-<span class="spv-card__cta">Read case study <span class="spv-arrow" aria-hidden="true">→</span></span>
-</a>
-</div>
-</div>
-</section>
-
-<section id="building" data-theme="dark" style="padding:96px 0;background:#111110;color:#f6f5f2">
-<div class="spv-container">
-<div class="spv-section-head spv-reveal">
-<div><p class="spv-label" style="margin:0 0 16px">Tiger Mind Labs · co-founded with Kyle Beard</p><h2 class="spv-h2">I still build. Here’s what’s live.</h2></div>
-<p style="color:#bdb9b1;max-width:440px;margin:0;font-size:16px;line-height:1.55">Side products I design and build end to end with Codex and React. They keep my product judgment honest: I see every tradeoff from both sides.</p>
+<div><p class="spv-label">Tiger Mind Labs · Co-founded with Kyle Beard</p><h2>Apps I build and ship</h2></div>
+<p>I design and build with React and Codex. These are the products I work on outside WEX, from trip planning to games on the golf course.</p>
 </div>
 <div class="product-grid">
 <a href="/apps/milo/" class="spv-app spv-reveal" style="gap:16px">
@@ -360,6 +372,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 </div>
 </section>
 
+</main>
 <footer class="spv-container" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:32px;padding-bottom:40px;color:#5e5b55;font-size:14px">
 <span style="display:inline-flex;align-items:center;gap:10px"><svg width="24" height="24" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" style="fill:var(--ink, #111110)"/><path transform="translate(22.00 86.00) scale(0.04710 -0.04710)" style="fill:var(--paper, #f6f5f2)" d="M562 -26C858 -26 1058 120 1058 337C1058 494 956 585 739 625L527 664C454 678 413 707 413 751C413 803 465 842 555 842C646 842 712 787 714 713H1031C1025 938 838 1078 543 1078C249 1078 70 944 70 735C70 568 181 461 389 424L580 390C664 375 708 347 708 301C708 248 652 211 557 211C456 211 395 260 385 338H46C65 113 270 -26 562 -26Z"/><g class="spv-logo__hop"><circle class="spv-logo__dot" cx="85.83" cy="78.00" r="8" style="fill:#fb923c"/></g></svg>© 2026 Santiago Pirez Velasco</span>
 <span>Designed and built by me.</span>
