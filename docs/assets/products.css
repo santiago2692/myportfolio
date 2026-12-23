@@ -1,0 +1,89 @@
+.case [hidden] { display:none!important }
+.case :is(h1,h2,p,dd) { margin:0 }
+.case { overflow-wrap:anywhere }
+.case h1 { font:650 76px/1.04 var(--font-display); text-wrap:balance }
+.case h2,.next-product strong { font:600 48px/1.1 var(--font-display); text-wrap:balance }
+.intro { background:var(--scene); overflow:hidden }
+.intro-grid,.story,.tour-layout { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5%; align-items:center }
+.intro-copy { padding-block:60px; display:grid; gap:20px }
+.intro-copy img,.next-product img { border-radius:22%; box-shadow:0 6px 18px #0002 }
+.intro .spv-label { color:#343338 }
+.case .lead { font-size:22px; line-height:1.45; max-width:36ch }
+.actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px }
+.actions .spv-btn { padding-inline:16px; font-size:15px; border-color:#1116 }
+.spread { position:relative; aspect-ratio:1.02; align-self:end }
+.spread div { position:absolute; width:49%; top:10%; left:5%; aspect-ratio:.48; overflow:hidden; border-radius:15% / 7%; transform:rotate(-9deg); box-shadow:0 14px 32px #12121238 }
+.spread div + div { top:20%; left:48%; transform:rotate(9deg) }
+/* Frame the phones within the different store poster templates. */
+.spread img { position:absolute; width:129%; max-width:none; left:-14.5%; top:-30% }
+.beagle-bounce .spread img { top:-32% }
+.hackers-golf .spread img { top:-26%; width:123%; left:-11.5% }
+.pacechase .spread div { border:5px solid #222 }
+.pacechase .spread img { width:100%; top:0; left:0 }
+.case .facts { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:24px; padding-block:36px; border-bottom:1px solid #ccc }
+.facts dd { margin-top:8px; font-weight:550; line-height:1.4 }
+.case :is(.story,.tour-layout,.notes) { padding-block:84px }
+.story { align-items:start }
+.case .spv-label + h2 { margin-top:14px }
+.story p:not(.spv-label),.captions,.notes p:not(.spv-label) { font-size:20px; line-height:1.55 }
+.story p + p { margin-top:18px }
+#tour,.next-product { background:#181819; color:#fafafa }
+#tour { scroll-margin-top:76px }
+.tour-layout { grid-template-areas:"copy stage" "caption stage"; row-gap:26px; align-content:center }
+.tour-copy { grid-area:copy; align-self:end }
+#tour .spv-label,.chapters a[aria-current],.controls output { color:var(--scene) }
+.chapters { margin-top:28px }
+.chapters a,.notes p:not(.spv-label) { display:flex; align-items:baseline; gap:22px; padding:16px 0; border-top:1px solid #ffffff30 }
+.chapters a { text-decoration:none; color:#ccc; font-size:19px }
+.chapters a:hover { color:white }
+.chapters a[aria-current]::after { content:"→"; margin-left:auto }
+.chapters span,.notes p span,.controls output { font:14px var(--font-mono) }
+.stage { grid-area:stage; min-width:0; touch-action:pan-y pinch-zoom }
+.case .screen-rail { display:block; margin:0 auto; width:min(100%,250px,28svh); aspect-ratio:.46 }
+.screen-rail a,.case .screen-rail img { height:100%; object-fit:contain }
+.controls { display:flex; align-items:center; justify-content:center; gap:24px; margin-top:20px }
+.controls button { width:48px; height:48px; background:transparent; border:1px solid #ffffff60; color:white; border-radius:50%; cursor:pointer; font-size:22px }
+.controls button:hover { background:var(--scene); color:#181819 }
+.captions { grid-area:caption; align-self:start; min-height:5em; color:#eee }
+.case .notes { max-width:900px }
+.notes h2 { margin-bottom:32px }
+.case .notes p:not(.spv-label),.notes details { border-top:1px solid #ccc; padding-block:22px }
+.notes p span { color:var(--accent) }
+.notes summary { cursor:pointer; font-size:20px; font-weight:600; padding-bottom:10px }
+.next-product { display:block; text-decoration:none }
+.next-product .spv-container { display:flex; gap:22px; align-items:center; padding-block:44px }
+.next-product .spv-label { display:block; color:#ccc; margin-bottom:6px }
+.next-product [aria-hidden] { margin-left:auto; font-size:36px }
+.next-product:hover { color:var(--scene) }
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes enter-screen { from { opacity:0; translate:0 22px } }
+  .spread div { animation:enter-screen .65s both; transition:translate .35s }
+  .spread div + div { animation-delay:.12s }
+  .spread div:hover { translate:0 -16px }
+  .screen-rail a,.captions p { animation:enter-screen .28s both }
+}
+@media(max-width:1050px) {
+  .case h1 { font-size:58px }
+  .case h2,.next-product strong { font-size:38px }
+  .case .facts { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:760px) {
+  .intro-grid,.story,.tour-layout { grid-template-columns:100%; gap:24px }
+  .intro-copy { padding-block:36px 0; gap:14px }
+  .intro-copy img { width:54px; height:54px }
+  .case h1 { font-size:44px }
+  .case h2,.next-product strong { font-size:32px }
+  .case .lead,.story p:not(.spv-label),.captions,.notes p:not(.spv-label) { font-size:17px }
+  .spread { width:min(94%,400px); margin:auto }
+  .case :is(.story,.tour-layout,.notes) { padding-block:48px }
+  .facts dd { font-size:15px }
+  .tour-layout { grid-template-areas:"copy" "stage" "caption" }
+  .chapters { display:flex; gap:18px; overflow:auto; margin-top:14px }
+  .chapters a { flex:none; gap:8px; font-size:16px; padding:12px 0; border:0; border-bottom:2px solid transparent }
+  .chapters a[aria-current] { border-color:currentColor }
+  .chapters a[aria-current]::after { display:none }
+  .case .screen-rail { width:min(90%,215px,23svh) }
+  .next-product .spv-container { gap:12px }
+  .next-product img { width:44px; height:44px }
+  .next-product strong { font-size:24px }
+}
