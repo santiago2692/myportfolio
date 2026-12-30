@@ -9,6 +9,7 @@ The site is plain HTML, CSS and a small amount of JavaScript. There is **no buil
 ```
 docs/
   index.html                 Homepage
+  404.html                   Page not found (styles in assets/404.css)
   work/<case-study>/         WEX case studies (billing, purchase-controls, login, fillup)
   apps/<app>/                Tiger Mind Labs app pages (milo, cards-of-chaos, pacechase, hackers-golf, beagle-bounce)
   cardsofchaos/              Cards of Chaos product + privacy pages (linked from the App Store)
