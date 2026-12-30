@@ -12,6 +12,7 @@ docs/
   work/<case-study>/         WEX case studies (billing, purchase-controls, login, fillup)
   apps/<app>/                Tiger Mind Labs app pages (milo, cards-of-chaos, pacechase, hackers-golf, beagle-bounce)
   cardsofchaos/              Cards of Chaos product + privacy pages (linked from the App Store)
+  1hotel/, harrypotter/      Standalone concept pages (self-contained, own styles and images)
   assets/spv.css             SPV design system: tokens, components, motion
   assets/site.js             Contact form, nav highlighting, legacy-link redirects, analytics events
   images/                    Brand marks, app icons, app and WEX screenshots
